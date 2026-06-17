@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>صحيح السيرة النبوية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a227;--gold-light:#f6efd2;--gold-dim:#d9b94a;
+  --navy-deep:#11223f;--navy-mid:#1f3a66;--navy-light:#eaf0fa;
+  --cream:#f7f9fc;--text-dark:#1a2335;--text-mid:#4a5568;--text-muted:#8b95a8;
+  --border:rgba(17,34,63,0.13);--border-strong:rgba(17,34,63,0.35);
+  --header-h:64px;--font-size:16px;
+}
+html[data-theme="dark"]{
+  --gold:#e3c563;--gold-light:#2c2615;--gold-dim:#c9a227;
+  --navy-deep:#0c1729;--navy-mid:#1c2f4f;--navy-light:#16253f;
+  --cream:#0a1018;--text-dark:#e7ecf5;--text-mid:#aab4c8;--text-muted:#6c7790;
+  --border:rgba(255,255,255,0.07);--border-strong:rgba(255,255,255,0.16);
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text-dark);display:flex;flex-direction:column;transition:background .25s,color .25s}
+
+/* ══ HEADER ══ */
+.header{background:var(--navy-deep);border-bottom:3px solid var(--gold);padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:var(--header-h);flex-shrink:0;box-shadow:0 2px 16px rgba(0,0,0,0.35);gap:10px;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),#e8c050);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:19px;color:var(--navy-deep);font-weight:700;flex-shrink:0}
+.logo-text{color:#fff;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap}
+.logo-sub{color:var(--gold-dim);font-size:10px;display:block;font-weight:400}
+.search-wrap{display:flex;align-items:center;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:50px;padding:0 12px;gap:7px;flex:1;max-width:320px;height:36px;transition:.2s}
+.search-wrap:focus-within{background:rgba(255,255,255,0.15);border-color:var(--gold-dim)}
+.search-wrap input{background:none;border:none;outline:none;color:#fff;font-family:'Cairo',sans-serif;font-size:13px;flex:1;text-align:right;min-width:0}
+.search-wrap input::placeholder{color:rgba(255,255,255,0.38)}
+.header-stats{display:flex;gap:14px;flex-shrink:0}
+.stat{color:var(--gold-dim);font-size:11px;font-weight:500;display:flex;align-items:center;gap:4px}
+.stat b{color:#fff;font-size:13px;font-weight:700}
+.hdr-btns{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.hdr-btn{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--gold-dim);transition:.15s}
+.hdr-btn:hover{background:rgba(255,255,255,0.16);color:#fff}
+.hdr-btn svg{width:16px;height:16px}
+.theme-toggle .sun{display:none}
+html[data-theme="dark"] .theme-toggle .moon{display:none}
+html[data-theme="dark"] .theme-toggle .sun{display:block}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:4px;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.25s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+
+/* ══ PROGRESS ══ */
+.progress-wrap{height:3px;background:var(--border);flex-shrink:0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--navy-mid),var(--gold));transition:width .5s ease;width:0%}
+
+/* ══ LAYOUT ══ */
+.body{display:flex;flex:1;overflow:hidden;position:relative}
+
+/* ══ SIDEBAR ══ */
+.sidebar{width:265px;background:var(--cream);border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;transition:transform .28s ease,background .25s}
+.sb-head{padding:12px 14px;border-bottom:1px solid var(--border);background:var(--navy-light);flex-shrink:0}
+.sb-title{font-size:12px;font-weight:700;color:var(--navy-mid);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+html[data-theme="dark"] .sb-title{color:var(--gold)}
+.sb-search{width:100%;padding:6px 10px;border:1px solid var(--border-strong);border-radius:7px;font-family:'Cairo',sans-serif;font-size:12px;outline:none;text-align:right;color:var(--text-dark);background:var(--cream)}
+.sb-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);flex-shrink:0}
+.sb-tab{flex:1;padding:8px 4px;font-size:11px;font-weight:600;cursor:pointer;text-align:center;color:var(--text-muted);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:'Cairo',sans-serif;transition:.15s}
+.sb-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.sb-tab:hover{color:var(--text-dark)}
+.sb-list{flex:1;overflow-y:auto}
+.sb-list::-webkit-scrollbar{width:3px}
+.sb-list::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:3px}
+.book-row{padding:10px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:7px;border-right:3px solid transparent;transition:.13s}
+.book-row:hover{background:var(--navy-light);border-right-color:var(--gold-dim)}
+.book-row.active{background:var(--gold-light);border-right-color:var(--gold)}
+.book-row.active .bname{color:var(--navy-mid);font-weight:700}
+html[data-theme="dark"] .book-row.active .bname{color:var(--gold)}
+.bname{font-size:12.5px;font-weight:500;color:var(--text-dark);flex:1;line-height:1.4}
+.bcount{background:var(--navy-light);color:var(--navy-mid);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+html[data-theme="dark"] .bcount{color:var(--gold-dim)}
+.book-row.active .bcount{background:var(--gold);color:#11223f}
+.fav-empty{text-align:center;padding:30px 16px;color:var(--text-muted);font-size:12px;line-height:1.8}
+.fav-empty-icon{font-size:28px;margin-bottom:8px}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:49}
+
+/* ══ MAIN ══ */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.main-head{padding:12px 20px 10px;border-bottom:1px solid var(--border);background:var(--cream);flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mh-title{font-family:'Amiri',serif;font-size:21px;color:var(--navy-mid);margin-bottom:3px;line-height:1.3}
+html[data-theme="dark"] .mh-title{color:var(--gold-dim)}
+.mh-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--gold-light);color:var(--gold);border:1px solid var(--gold-dim);border-radius:5px;font-size:10.5px;font-weight:600;padding:2px 8px;white-space:nowrap}
+.mh-info{color:var(--text-muted);font-size:11.5px}
+.mh-right{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0}
+.mh-nav{display:flex;gap:5px}
+.mh-tools{display:flex;gap:5px}
+.nbtn{padding:5px 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--cream);cursor:pointer;font-family:'Cairo',sans-serif;font-size:11.5px;color:var(--text-mid);transition:.13s;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.nbtn:hover{background:var(--navy-light);border-color:var(--navy-mid);color:var(--navy-mid)}
+html[data-theme="dark"] .nbtn:hover{color:var(--gold)}
+.nbtn.active-btn{background:var(--gold-light);border-color:var(--gold-dim);color:var(--gold)}
+
+/* font size control */
+.font-ctrl{display:flex;align-items:center;gap:4px;background:var(--navy-light);border:1px solid var(--border-strong);border-radius:6px;padding:2px 6px}
+.fcbtn{background:none;border:none;cursor:pointer;color:var(--text-mid);font-size:14px;font-weight:700;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:.13s;font-family:monospace}
+.fcbtn:hover{background:var(--border);color:var(--navy-mid)}
+.fc-val{font-size:10px;color:var(--text-muted);min-width:22px;text-align:center}
+
+/* global search results */
+.gsearch-box{background:var(--navy-light);border:1px solid var(--gold-dim);border-radius:9px;padding:10px 14px;margin-bottom:12px}
+.gsearch-title{font-size:11px;font-weight:700;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.gsearch-hits{font-size:11.5px;color:var(--text-muted)}
+.gsearch-book-hit{cursor:pointer;padding:4px 8px;border-radius:5px;transition:.13s;margin-bottom:2px;display:flex;justify-content:space-between;align-items:center}
+.gsearch-book-hit:hover{background:var(--border)}
+.gbname{color:var(--text-dark);font-size:12px}
+.gbcount{color:var(--gold);font-size:11px;font-weight:700}
+
+.scroll-area{flex:1;overflow-y:auto;padding:14px 20px}
+.scroll-area::-webkit-scrollbar{width:4px}
+.scroll-area::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px}
+
+/* ══ SECTION HEADING ══ */
+.shead{font-family:'Amiri',serif;font-size:15px;font-weight:700;color:var(--navy-mid);background:var(--navy-light);border-right:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin:18px 0 12px;line-height:1.7}
+.shead:first-child{margin-top:0}
+html[data-theme="dark"] .shead{color:var(--gold-dim)}
+
+/* ══ HADITH CARD ══ */
+.hcard{background:#fff;border:1px solid var(--border);border-radius:11px;margin-bottom:12px;overflow:hidden;cursor:pointer;transition:box-shadow .18s,transform .18s}
+html[data-theme="dark"] .hcard{background:#101a2e}
+.hcard:hover{box-shadow:0 3px 16px rgba(17,34,63,0.13);transform:translateY(-1px)}
+html[data-theme="dark"] .hcard:hover{box-shadow:0 3px 16px rgba(0,0,0,0.4)}
+.hcard.open{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(201,162,39,0.18)}
+.hcard.fav-card{border-right:3px solid var(--gold)}
+.htop{padding:12px 14px;display:flex;align-items:flex-start;gap:11px}
+.hnum{min-width:38px;height:38px;background:var(--navy-deep);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--gold-dim);font-size:13px;font-weight:700;flex-shrink:0}
+.hbody{flex:1;min-width:0}
+.htext{font-family:'Amiri',serif;font-size:var(--font-size);line-height:2;color:var(--text-dark);direction:rtl;word-break:break-word}
+.hfooter{padding:8px 14px;background:var(--navy-light);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{background:var(--cream);color:var(--navy-mid);border-radius:20px;font-size:10px;padding:2px 8px;font-weight:500}
+html[data-theme="dark"] .tag{color:var(--gold-dim)}
+.acts{display:flex;gap:5px;flex-wrap:wrap}
+.abtn{padding:3px 10px;border:1px solid var(--border-strong);border-radius:5px;background:var(--cream);cursor:pointer;font-size:10.5px;color:var(--text-mid);font-family:'Cairo',sans-serif;transition:.13s;display:flex;align-items:center;gap:3px}
+.abtn:hover{background:var(--gold-light);color:var(--gold);border-color:var(--gold-dim)}
+.abtn.fav-active{background:var(--gold-light);color:var(--gold);border-color:var(--gold-dim)}
+.hdetails{display:none;padding:12px 14px;border-top:1px solid var(--border);background:var(--cream)}
+.hcard.open .hdetails{display:block}
+.dlabel{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.6px;margin-bottom:4px}
+.dcontent{font-size:13px;color:var(--text-mid);line-height:1.9;margin-bottom:10px}
+.grade-pill{background:var(--navy-light);color:var(--navy-mid);border:1px solid var(--navy-mid);padding:3px 12px;border-radius:20px;font-size:11.5px;font-weight:700;display:inline-block}
+html[data-theme="dark"] .grade-pill{color:var(--gold-dim);border-color:var(--gold-dim)}
+.grade-pill.grade-sahih{border-color:#2d7d46;color:#2d7d46;background:rgba(45,125,70,0.08)}
+.grade-pill.grade-hasan{border-color:#c97d0a;color:#c97d0a;background:rgba(201,125,10,0.08)}
+
+/* ══ STATES ══ */
+.spinner{width:34px;height:34px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-box{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:13px}
+.empty-box{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-icon{font-size:38px;margin-bottom:10px}
+.error-box{background:var(--navy-light);border:1px solid var(--border-strong);border-radius:9px;padding:16px;margin:12px 0;text-align:center;color:var(--text-mid);font-size:12.5px;line-height:1.8}
+
+/* ══ PAGINATION ══ */
+.pager{display:flex;align-items:center;justify-content:center;gap:5px;padding:16px 0 24px;flex-wrap:wrap}
+.pbtn{padding:5px 11px;border:1px solid var(--border-strong);border-radius:6px;background:var(--cream);cursor:pointer;font-family:'Cairo',sans-serif;font-size:12px;color:var(--text-mid);transition:.13s;min-width:34px;text-align:center}
+.pbtn:hover:not(:disabled){background:var(--navy-light);border-color:var(--navy-mid)}
+.pbtn.cur{background:var(--gold);color:#11223f;border-color:var(--gold);font-weight:700}
+.pbtn:disabled{opacity:.35;cursor:not-allowed}
+.pdots{color:var(--text-muted);font-size:12px;padding:0 2px}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--navy-deep);color:#fff;padding:9px 18px;border-radius:50px;font-size:12px;font-weight:500;transition:transform .28s ease;z-index:999;border:1px solid var(--gold-dim);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hcard,.shead{animation:fadeUp .28s ease backwards}
+
+/* ══ READING PROGRESS ══ */
+.read-progress{position:fixed;bottom:20px;left:20px;background:var(--navy-deep);border:1px solid var(--gold-dim);border-radius:50px;padding:7px 14px;font-size:11px;color:var(--gold-dim);display:flex;align-items:center;gap:7px;z-index:80;box-shadow:0 3px 14px rgba(0,0,0,0.3)}
+.rp-bar{width:60px;height:4px;background:rgba(255,255,255,0.12);border-radius:4px;overflow:hidden}
+.rp-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .4s}
+
+/* ══ SCROLL TOP ══ */
+.scroll-top{position:fixed;bottom:20px;right:20px;width:38px;height:38px;background:var(--navy-mid);border:1px solid var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold-dim);z-index:80;box-shadow:0 3px 14px rgba(0,0,0,0.3);transition:opacity .3s,transform .2s;opacity:0;pointer-events:none}
+.scroll-top.show{opacity:1;pointer-events:auto}
+.scroll-top:hover{transform:translateY(-2px);color:var(--gold)}
+
+/* ══ PRINT ══ */
+@media print{
+  .header,.progress-wrap,.sidebar,.sidebar-overlay,.mh-nav,.mh-tools,.hfooter,.pager,.read-progress,.scroll-top,.toast{display:none!important}
+  html,body{overflow:auto!important;height:auto!important}
+  .body{display:block!important}
+  .main{overflow:visible!important}
+  .scroll-area{overflow:visible!important;padding:10px!important}
+  .main-head{border:none!important;padding:8px 0!important}
+  .hcard{break-inside:avoid;box-shadow:none!important;border:1px solid #ccc!important;margin-bottom:8px!important;transform:none!important}
+  .hcard.open .hdetails,.hdetails{display:block!important}
+  .htext{font-size:14pt!important;line-height:2!important}
+  .dcontent{font-size:10pt!important}
+  .shead{background:#f0f0f0!important;border-right:3px solid #999!important;break-after:avoid}
+  .mh-title{font-size:18pt!important;margin-bottom:8px!important}
+  .badge{border:1px solid #999!important}
+  @page{margin:1.5cm;size:A4}
+}
+
+/* ══ GLOBAL SEARCH MODAL ══ */
+.gs-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding-top:80px}
+.gs-modal{background:var(--cream);border-radius:14px;width:90%;max-width:560px;box-shadow:0 20px 60px rgba(0,0,0,0.4);overflow:hidden;max-height:75vh;display:flex;flex-direction:column}
+.gs-head{padding:14px 16px;background:var(--navy-deep);display:flex;align-items:center;gap:10px}
+.gs-inp{flex:1;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:8px 12px;color:#fff;font-family:'Cairo',sans-serif;font-size:14px;outline:none;text-align:right}
+.gs-inp::placeholder{color:rgba(255,255,255,0.4)}
+.gs-close{background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:20px;padding:4px 8px}
+.gs-body{flex:1;overflow-y:auto;padding:12px}
+.gs-body::-webkit-scrollbar{width:3px}
+.gs-status{font-size:12px;color:var(--text-muted);padding:6px 0 10px;text-align:center}
+.gs-result{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.gs-result:hover{background:var(--navy-light);border-color:var(--gold-dim)}
+.gs-result-book{font-size:10px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.gs-result-text{font-family:'Amiri',serif;font-size:14px;color:var(--text-dark);line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gs-result-num{font-size:10px;color:var(--text-muted);margin-top:4px}
+mark{background:rgba(201,162,39,0.3);color:inherit;border-radius:2px;padding:0 1px}
+
+/* ══ MOBILE ══ */
+@media(max-width:700px){
+  :root{--header-h:56px}
+  .header{padding:0 12px;gap:8px}
+  .logo-text{font-size:14px}
+  .logo-sub{display:none}
+  .header-stats{display:none}
+  .hamburger{display:flex}
+  .search-wrap{max-width:none}
+  .sidebar{position:fixed;top:0;right:0;bottom:0;z-index:50;width:82vw;max-width:300px;transform:translateX(100%);box-shadow:-4px 0 20px rgba(0,0,0,0.2)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay.show{display:block}
+  .main{width:100%}
+  .main-head{padding:10px 14px 8px;flex-wrap:wrap}
+  .mh-title{font-size:17px}
+  .mh-right{width:100%;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .scroll-area{padding:10px 12px}
+  .htop{padding:10px 12px;gap:9px}
+  .hnum{min-width:34px;height:34px;font-size:11px}
+  .hfooter{padding:7px 12px}
+  .hdetails{padding:10px 12px}
+  .shead{font-size:13.5px;padding:9px 12px}
+  .pager{gap:4px}
+  .pbtn{padding:5px 8px;font-size:11px;min-width:30px}
+  .read-progress{bottom:14px;left:12px;padding:5px 10px;font-size:10px}
+  .scroll-top{bottom:14px;right:12px;width:34px;height:34px}
+  .gs-overlay{padding-top:40px}
+  .gs-modal{width:96%;max-height:85vh}
+  .hdr-btn:not(.theme-toggle):not(.gs-btn){display:none}
+}
+@media(max-width:380px){
+  .logo-text{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="logo">
+    <div class="logo-icon">س</div>
+    <div>
+      <div class="logo-text">صحيح السيرة النبوية</div>
+      <span class="logo-sub">إبراهيم محمد العلي</span>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="color:rgba(255,255,255,0.45);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="ابحث في الباب الحالي..." oninput="onSearch(this.value)">
+  </div>
+  <div class="header-stats">
+    <div class="stat"><b>9</b> أبواب</div>
+    <div class="stat"><b>223</b> حديثاً</div>
+  </div>
+  <div class="hdr-btns">
+    <!-- بحث شامل -->
+    <button class="hdr-btn gs-btn" onclick="openGlobalSearch()" title="بحث في كل الأبواب" aria-label="بحث شامل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+    </button>
+    <!-- طباعة -->
+    <button class="hdr-btn" onclick="printBook()" title="طباعة / PDF" aria-label="طباعة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+    </button>
+    <!-- تبديل الوضع -->
+    <button class="hdr-btn theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+
+<div class="body">
+  <div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div class="sb-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        أبواب الكتاب
+      </div>
+      <input class="sb-search" type="text" placeholder="بحث في الأبواب..." oninput="filterBooks(this.value)" id="sbSearchInp">
+    </div>
+    <div class="sb-tabs">
+      <button class="sb-tab active" id="tabBooks" onclick="switchTab('books')">الأبواب</button>
+      <button class="sb-tab" id="tabFavs" onclick="switchTab('favs')">المفضّلة ⭐</button>
+    </div>
+    <div class="sb-list" id="sbList"></div>
+  </nav>
+
+  <div class="main">
+    <div class="main-head" id="mainHead" style="display:none">
+      <div style="flex:1;min-width:0">
+        <div class="mh-title" id="bookTitle">—</div>
+        <div class="mh-meta">
+          <span class="badge" id="bookBadge"></span>
+          <span class="mh-info" id="bookInfo"></span>
+        </div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-nav">
+          <button class="nbtn" onclick="navBook(-1)">السابق <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="nbtn" onclick="navBook(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="m9 18 6-6-6-6"/></svg> التالي</button>
+        </div>
+        <div class="mh-tools">
+          <div class="font-ctrl" title="حجم الخط">
+            <button class="fcbtn" onclick="changeFont(-1)">−</button>
+            <span class="fc-val" id="fcVal">16</span>
+            <button class="fcbtn" onclick="changeFont(1)">+</button>
+          </div>
+          <button class="nbtn" onclick="printBook()" title="طباعة / تصدير PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            طباعة
+          </button>
+          <button class="nbtn" id="showAllFavBtn" onclick="showAllFavs()" style="display:none">
+            ⭐ المفضّلة (<span id="favCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-area" id="scrollArea">
+      <div class="loading-box"><div class="spinner"></div>جارٍ تحميل صحيح السيرة النبوية...</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- READING PROGRESS -->
+<div class="read-progress" id="readProgress">
+  <span id="rpText">الباب 1 من 9</span>
+  <div class="rp-bar"><div class="rp-fill" id="rpFill" style="width:11%"></div></div>
+</div>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="scrollToTop()" aria-label="للأعلى">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<!-- GLOBAL SEARCH MODAL -->
+<div class="gs-overlay" id="gsOverlay" style="display:none" onclick="closeGS(event)">
+  <div class="gs-modal" onclick="event.stopPropagation()">
+    <div class="gs-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="gs-inp" id="gsInp" type="text" placeholder="بحث شامل في كل الأبواب التسعة..." oninput="globalSearch(this.value)" autofocus>
+      <button class="gs-close" onclick="closeGS()">✕</button>
+    </div>
+    <div class="gs-body" id="gsBody">
+      <div class="gs-status">اكتب للبحث في 223 حديثاً عبر كل الأبواب</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BOOKS_DATA = {
+  1: {"id": 1, "title": "الباب الأول: أحداث ما قبل البعثة", "hadiths": [{"num": 1, "heading": "الفصل الأول: نسب الرسول ﷺ ومكانته في قومه", "text": "عن واثلة بن الأسقع رضي الله عنه: أن النبي ﷺ قال: «إن الله عَزَّ وَجَلَّ اصطفى من ولد إبراهيم إسماعيل، واصطفى من بني إسماعيل كنانة، واصطفى من بني كنانة قريشًا، واصطفى من قريش بني هاشم، واصطفاني من بني هاشم».", "takhrij": "أخرجه مسلم في صحيحه، كتاب الفضائل، باب فضل نسب النبي ﷺ، رقم: 2776، والترمذي في سننه، أبواب المناقب، رقم: 3606 وقال: حسن صحيح."}, {"num": 2, "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «بعثتُ من خير قرون بني آدم قرنًا فقرنًا، حتى بعثت من القرن الذي كنت فيه».", "takhrij": "أخرجه البخاري في المناقب، باب صفة النبي ﷺ، رقم: 3557، وأحمد في المسند: 5/373، 417، وابن سعد: 1/25."}, {"num": 3, "text": "من حديث عبد المطلب بن ربيعة بن الحارث بن عبد المطلب قال: أتى أناس من الأنصار إلى النبي ﷺ فقالوا: إنا لنسمع من قومك حتى يقول القائل منهم إنما مثل محمد مثل نخلة نبتت في كباء (الكناسة)، فقال رسول الله ﷺ: «أيها الناس من أنا؟ قالوا: أنت رسول الله ﷺ. قال: أنا محمد بن عبد الله بن عبد المطلب -فما سمعناه قط ينتمي قبلها- إلا إن الله عَزَّ وَجَلَّ خلق خلقه فجعلني من خير خلقه، ثم فرقهم فرقتين فجعلني من خير الفرقتين، ثم جعلهم قبائل فجعلني من خيرهم قبيلة، ثم جعلهم بيوتًا فجعلني من خيرهم بيتًا، وأنا خيركم بيتًا وخيركم نفسًا».", "takhrij": "أخرجه الترمذي في أبواب المناقب، باب ما جاء في فضل النبي رقم 3607-3608، وأحمد في المسند: 4/166، وقال الهيثمي في المجمع 8/215-216: رواه أحمد ورجاله رجال الصحيح. والحديث صحيح."}, {"num": 4, "text": "من حديث الأشعث بن قيس رضي الله عنه قال: أتيت رسول الله ﷺ في وفد، ولا يروني إلا أفضلهم، فقلت: يا رسول الله! ألستم منا؟ فقال: «نحن بنو النضر بن كنانة، لا نقفو أمنا، ولا ننتفي من أبينا». فكان الأشعث يقول: لا أوتى برجل نفى قريشًا من النضر بن كنانة إلا جلدته الحد.", "takhrij": "أخرجه ابن ماجه في الحدود، باب من نفى رجلًا من قبيلة: 2612، وأحمد في المسند: 5/211، 212، وقال البوصيري: إسناد صحيح، رجاله ثقات."}, {"num": 5, "text": "من حديث أبي سفيان رضي الله عنه حين سأله هرقل وقال له: «كيف نسبه فيكم؟» قلت: «هو فينا ذو نسب». فقال هرقل: «وسألتك عن نسبه فذكرت أنه فيكم ذو نسب، فكذلك الرسل تُبعث في نسب قومها».", "takhrij": "أخرجه البخاري في كتاب بدء الوحي، حديث رقم: 7."}, {"num": 6, "heading": "الفصل الثاني: البشارة بالرسول ﷺ — المبحث الأول: صفته في التوراة وتبشير اليهود به", "text": "عن عطاء بن يسار قال: لقيت عبد الله بن عمرو بن العاص رضي الله عنهما، فقلت: أخبرني عن صفة رسول الله ﷺ في التوراة. فقال: أجل، والله إنه لموصوف في التوراة بصفته في القرآن: «يا أيها النبيّ إنا أرسلناك شاهدًا ومبشرًا ونذيرًا، وحرزًا للأميين، أنت عبدي ورسولي، سميتك المتوكل، ليس بِفظ، ولا غليظ، ولا سخاب في الأسواق، ولا يدفع بالسيئة السيئة، ولكن يعفو ويصفح، ولن يقبضه الله حتى يقيم به الملة العوجاء بأن يقولوا: لا إله إلا الله، ويفتح به أعينًا عميًا، وآذانًا صمًّا، وقلوبًا غلفًا».", "takhrij": "أخرجه البخاري في كتاب البيوع، باب كراهية السخب في الأسواق: 2125، وفي التفسير حديث: 4838، والبيهقي في دلائل النبوة: 1/374-375."}, {"num": 7, "text": "من حديث كعب الأحبار قال: «إني أجد في التوراة مكتوبًا: محمد رسول الله، لا فظ ولا غليظ، ولا سَخَّاب في الأسواق، ولا يجزي السيئة بالسيئة، ولكن يعفو ويصفح، أمته الحمادون، يحمدون الله في كل منزلة، ويكبِّرونه على كل نجد، يأتزرون إلى أنصافهم، ويوضئون أطرافهم، صفُّهم في الصلاة وصفُّهم في القتال سواء، مناديهم ينادي في جو السماء، لهم في جوف الليل دويٌّ كدويّ النحل، مولده بمكة، ومهاجره بطابة، وملكه بالشام».", "takhrij": "أخرجه الدارمي في المقدمة: 1/4-5 من طريق الأعمش عن أبي صالح، ورجاله ثقات، وجاء في دلائل النبوة للبيهقي: 1/377."}, {"num": 8, "text": "من حديث سلمة بن سلامة بن وقش رضي الله عنه -وكان من أصحاب بدر- قال: كان لنا جار من يهود في بني عبد الأشهل، فخرج علينا يومًا من بيته قبل مبعث النبي ﷺ بيسير، فوقف على مجلس عبد الأشهل، فذكر البعث والقيامة والحساب والميزان والجنة والنار لقوم أهل شرك أصحاب أوثان لا يرون أن بعثًا كائن بعد الموت. فقالوا له: ويحك يا فلان، ترى هذا كائنًا؟ قال: نعم، والذي يحلف به. قالوا: وما آية ذلك؟ قال: نبي يبعث من نحو هذه البلاد، وأشار بيده نحو مكة واليمن. قالوا: ومتى تراه؟ فنظر إليّ -وأنا من أحدثهم سنًّا- فقال: إن يستنفذ هذا الغلام عمره يدركه. قال سلمة: فوالله ما ذهب الليل والنهار حتى بعث الله تعالى رسوله ﷺ وهو حيٌّ بين أظهرنا، فآمنا به وكفر به بغيًا وحسدًا.", "takhrij": "أخرجه ابن هشام في السيرة: 1/212 من طريق ابن إسحاق، وأحمد في المسند: 3/467، والحاكم في المستدرك: 3/417-418 وصححه، ووافقه الذهبي. والحديث صحيح."}, {"num": 9, "heading": "المبحث الثاني: أخبار الكهان عن بعثته", "text": "من حديث عبد الله بن عمر رضي الله عنهما قال: ما سمعت عمر بشيء قط يقول: إني لأظنه كذا، إلا كان كما يظن. بينما عمر جالس إذ مر به رجل جميل، فقال عمر: لقد أخطأ ظني أو إن هذا على دينه في الجاهلية، أو لقد كان كاهنهم، عليّ الرجل. فدعي له، فقال له ذلك، فقال: ما رأيت كاليوم استقبل به رجل مسلم. قال: فإني أعزم عليك إلا ما أخبرتني. قال: كنت كاهنهم في الجاهلية. قال: فما أعجب ما جاءتك به جنيتك؟ قال: بينما أنا يومًا في السوق جاءتني أعرف منها الفزع فقالت: ألم تر الجن وإبلاسها... ويأسها من بعد إنكاسها ولحوقها بالقلاص وأحلاسها. قال: صدق، بينما أنا نائم عند آلهتهم إذ جاء رجل بعجل فذبحه، فصرخ به صارخ لم أسمع صارخًا قط أشد صوتًا منه يقول: يا جليح، أمر نجيح، رجل فصيح يقول: لا إله إلا الله، فوثب القوم. قلت: لا أبرح حتى أعلم ما وراء هذا. ثم نادى: يا جليح، أمر نجيح، رجل فصيح يقول: لا إله إلا الله. فقمت، فما نشبنا أن قيل: هذا نبي.", "takhrij": "أخرجه البخاري في فضائل الصحابة، باب إسلام عمر: 3653، ومناقب الأنصار: 3866، والبيهقي في الدلائل: 2/248."}, {"num": 10, "text": "من حديث جابر رضي الله عنه قال: أن أول خبر قدم علينا عن رسول الله ﷺ أن امرأة كان لها تابع، فأتاها في صورة طير فوقع على جذع لهم، فقالت: ألا تنزل فنخبرك وتخبرنا؟ قال: إنه قد خرج رجل بمكة حرم علينا الزنا، ومنع منا القرار.", "takhrij": "أخرجه أحمد في المسند: 3/356، وأبو نعيم في الدلائل: 1/107 حديث 56، وابن سعد في الطبقات: 1/189، وقال الهيثمي في المجمع 8/243: رواه أحمد والطبراني في الأوسط ورجاله وُثقوا."}, {"num": 11, "heading": "المبحث الثالث: تبشير النبيين به وكيف كان أول أمره", "text": "من حديث أبي أمامة رضي الله عنه قال: قلت يا نبي الله ما كان أول بدء أمرك؟ قال: «دعوة أبي إبراهيم، وبشرى عيسى، ورأت أمي نورًا أضاءت منه قصور الشام».", "takhrij": "أخرجه أحمد في المسند: 5/262، والطبراني في المعجم الكبير: 7729، والبيهقي في الدلائل: 1/84، وابن سعد في الطبقات: 1/102. وقال الهيثمي: إسناد أحمد حسن وله شواهد تقويه."}, {"num": 12, "text": "من حديث العرباض بن سارية رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «إني عند الله في أم الكتاب لخاتم النبيين، وإن آدم لمنجدل في طينته، وسأنبئكم بتأويل ذلك: دعوة أبي إبراهيم، وبشارة عيسى قومه، ورؤيا أمي التي رأت أنه خرج منها نور أضاءت له قصور الشام، وكذلك ترى أمهات النبيين صلوات الله عليهم».", "takhrij": "أخرجه أحمد: 4/127، 128، والطبراني في الكبير: 18/252، والبيهقي في الدلائل: 1/80. وقال الهيثمي في المجمع 8/223: رواه أحمد والطبراني والبزار، وأحد أسانيد أحمد رجاله رجال الصحيح. فالحديث حسن لشواهده."}, {"num": 13, "heading": "الفصل الثالث: حالة المجتمع الجاهلي قبل البعثة النبوية", "text": "حديث أم سلمة رضي الله عنها في قصة الهجرة إلى الحبشة ومحاورة جعفر رضي الله عنه للنجاشي وقوله: «أيها الملك كنا قومًا أهل جاهلية نعبد الأصنام، ونأكل الميتة، ونأتي الفواحش، ونقطع الأرحام، ونسيء الجوار، يأكل القوي منا الضعيف، فكنا على ذلك حتى بعث الله إلينا رسولًا منا نعرف نسبه وصدقه وأمانته وعفافه، فدعانا إلى الله تعالى لنوحده ونعبده، ونخلع ما كنا نعبد نحن وآباؤنا من دونه من الحجارة والأوثان. وأمر بصدق الحديث، وأداء الأمانة، وصلة الرحم، وحسن الجوار، والكف عن المحارم والدماء، ونهانا عن الفواحش، وقول الزور، وأكل مال اليتيم، وقذف المحصنة».", "takhrij": "الحديث صحيح، وسيأتي تخريجه في باب الهجرة إلى الحبشة."}, {"num": 14, "text": "حديث أبي مالك الأشعري رضي الله عنه أن رسول الله ﷺ قال: «أربع في أمتي من أمر الجاهلية لا يتركونهن: الفخر في الأحساب، والطعن في الأنساب، والاستسقاء بالنجوم، والنياحة».", "takhrij": "أخرجه مسلم في الجنائز، باب التشديد في النياحة، حديث: 934، وأحمد: 5/342-344، والحاكم في المستدرك: 1/383."}, {"num": 15, "text": "من حديث عائشة رضي الله عنها قالت: إن النكاح في الجاهلية كان على أربعة أنحاء: فنكاح منها نكاح اليوم: يخطب الرجل إلى الرجل وليته أو ابنته فيُصدقها ثم ينكحها. ونكاح آخر: كان الرجل يقول لامرأته إذا طهُرت من طمثها: أرسلي إلى فلان فاستبضعي منه، ويعتزلها زوجها ولا يمسها أبدًا حتى يتبين حملها من ذلك الرجل... ونكاح آخر: يجتمع الرهط ما دون العشرة فيدخلون على المرأة كلهم يصيبها، فإذا حملت ووضعت أرسلت إليهم فلم يستطع رجل منهم أن يمتنع حتى يجتمعوا عندها، فتقول: قد ولدت وهو ابنك يا فلان... والنكاح الرابع: يجتمع الناس الكثير فيدخلون على المرأة لا تمنع من جاءها، وهن البغايا، كن ينصبن على أبوابهن رايات تكون علمًا، فمن أرادهن دخل عليهن، فإذا حملت إحداهن جمعوا لها القافة ثم ألحقوا ولدها بمن يرون. فلما بُعث محمد بالحق هدم نكاح الجاهلية كله إلا نكاح الناس اليوم.", "takhrij": "أخرجه البخاري في النكاح، باب من قال لا نكاح إلا بولي: رقم 5127، وأبو داود في الطلاق: 2272، والبيهقي في سننه: 7/110، 190."}, {"num": 16, "heading": "الباحثون عن الدين الحق في الجاهلية — قصة زيد بن عمرو بن نفيل", "text": "من حديث ابن عمر رضي الله عنهما: أن زيد بن عمرو بن نفيل خرج إلى الشام يسأل عن الدين ويتبعه، فلقي عالمًا من اليهود فسأله عن دينهم، فقال: إني لعليّ أن أدين دينكم فأخبرني. فقال: لا تكون على ديننا حتى تأخذ بنصيبك من غضب الله. قال زيد: ما أفرّ إلا من غضب الله، ولا أحمل من غضب الله شيئًا، وأنّى أستطيعه؛ فهل تدلني على غيره؟ قال: ما أعلمه إلا أن يكون حنيفًا. قال زيد: وما الحنيف؟ قال: دين إبراهيم، لم يكن يهوديًّا ولا نصرانيًّا، ولا يعبد إلا الله. فخرج زيد فلقي عالمًا من النصارى فذكر له مثل ذلك، فقال: لن تكون على ديننا حتى تأخذ بنصيبك من لعنة الله. قال: ما أفرّ إلا من لعنة الله ولا أحمل من لعنة الله ولا من غضبه شيئًا أبدًا، فهل تدلني على غيره؟ قال: ما أعلمه إلا أن يكون حنيفًا، دين إبراهيم، لم يكن يهوديًّا ولا نصرانيًّا، ولا يعبد إلا الله.", "takhrij": "أخرجه البخاري تعليقًا، وأصله في السيرة لابن هشام وغيرها من كتب السير والتراجم."}, {"num": 17, "heading": "الفصل الرابع: مولده ﷺ وطفولته", "text": "من حديث العرباض بن سارية رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «إني عند الله لخاتم النبيين وإن آدم لمنجدل في طينته، وسأنبئكم بتأويل ذلك: أنا دعوة إبراهيم وبشرى عيسى ورؤيا أمي التي رأت حين وضعتني أنه خرج منها نور أضاءت له قصور الشام».", "takhrij": "أخرجه أحمد في المسند: 4/127، والطبراني في الكبير: 18/252، والبيهقي في الدلائل: 1/80. صحيح بشواهده."}, {"num": 18, "text": "من حديث أبي قتادة الأنصاري رضي الله عنه أن رجلًا سأل رسول الله ﷺ عن صوم يوم الاثنين؟ فقال: «ذاك يوم وُلدت فيه، ويوم بُعثت -أو أُنزل عليّ فيه-».", "takhrij": "أخرجه مسلم في الصيام: 1162، وأبو داود في الصيام: 2428، وأحمد: 5/297، وابن ماجه: 1739."}, {"num": 19, "text": "من حديث أنس رضي الله عنه أن النبي ﷺ قال: «أُتيت بالبراق -وهو دابة أبيض طويل فوق الحمار ودون البغل، يضع حافره عند منتهى طرفه- فركبته حتى أتيت بيت المقدس فربطته بالحلقة التي يربط فيها الأنبياء، ثم دخلت المسجد فصليت فيه ركعتين ثم خرجت فجاءني جبريل بإناء من خمر وإناء من لبن فاخترت اللبن فقال جبريل: اخترت الفطرة».", "takhrij": "أخرجه مسلم في الإيمان: 162، والترمذي: 3130، وأبو داود: 4726، وأحمد: 3/148."}, {"num": 20, "heading": "الفصل الخامس: رضاعته ﷺ عند حليمة السعدية", "text": "من حديث عبد الله بن جعفر رضي الله عنه قال: كان النبيّ ﷺ يأتي حليمة أمّ رضاعته ويُكرمها، فأتته مرة فبسط لها ثوبه فأجلسها عليه، فكان إذا أتته تهلّل وجهه.", "takhrij": "أخرجه أبو داود في الأدب: 5144، والحاكم: 4/155 وصحّحه. وقال الهيثمي: رجاله رجال الصحيح."}, {"num": 21, "text": "من حديث حليمة السعدية رضي الله عنها في قصة الرضاعة قالت: خرجنا من بلدنا في سنة شهباء لم تُبقِ شيئًا، ومعي صبيٌّ لي وشارف لنا، والله لقد كانت لا تبضّ بقطرة لبن ولا ينام الصبيّ معنا ليله جوعًا. فلمّا نزلنا مكة التمسنا الرضعاء. فلمّا ضُمَّ إليّ رسولُ الله ﷺ أقبلت على ثديي فشرب حتى رَوي وشرب أخوه حتى رَوي، وقام زوجي إلى شارفنا فإذا هي حافل فحلب ما أروانا جميعًا وشرب حتى رَوي، وقلت لزوجي: تعلّم والله لقد أخذت نسمةً مباركة.", "takhrij": "أخرجه ابن إسحاق في السيرة ورواه ابن هشام: 1/163، وأبو نعيم في الدلائل: 1/113، والبيهقي في الدلائل: 1/109."}, {"num": 22, "heading": "الفصل السادس: حادثة شق الصدر", "text": "من حديث أنس بن مالك رضي الله عنه أن رسول الله ﷺ أتاه جبريل وهو يلعب مع الغلمان فأخذه فصرعه فشقّ عن قلبه فاستخرج القلب فاستخرج منه علقة فقال: هذا حظّ الشيطان منك، ثم غسله في طست من ذهب بماء زمزم ثم لأمه ثم أعاده في مكانه. وجاء الغلمان يسعون إلى أمّه -يعني ظئره- فقالوا: إن محمدًا قد قُتل. فاستقبلوه وهو مُنتقَع اللون. قال أنس: وقد كنت أرى أثر ذلك المِخيط في صدره.", "takhrij": "أخرجه مسلم في الإيمان: 162، وأحمد: 3/149، 288، والنسائي في الكبرى: 11354، وابن حبّان: 48."}, {"num": 23, "heading": "الفصل السابع: رحلة الشام الأولى مع أبي طالب", "text": "من حديث أبي موسى الأشعري رضي الله عنه قال: خرج أبو طالب إلى الشام ومعه النبيّ ﷺ في أشياخ من قريش. فلمّا أشرفوا على الراهب هبطوا فحلّوا رحالهم، فخرج إليهم الراهب وكانوا قبل ذلك يمرّون به فلا يخرج إليهم ولا يلتفت. قال: فبينما هم يحلّون رحالهم إذ الراهب يسير بينهم حتى جاء فأخذ بيد رسول الله ﷺ وقال: هذا سيّد العالمين، هذا رسول ربّ العالمين، يبعثه الله رحمةً للعالمين.", "takhrij": "أخرجه الترمذي في المناقب: 3620 وقال: حسن غريب، وأحمد: 1/174-175، والبيهقي في الدلائل: 2/24."}, {"num": 24, "heading": "الفصل الثامن: زواجه ﷺ من خديجة رضي الله عنها", "text": "من حديث عائشة رضي الله عنها قالت: لم يتزوج النبيّ ﷺ على خديجة حتى ماتت. قالت عائشة: وكان ﷺ إذا ذبح الشاة فيقول: «أرسلوا بها إلى أصدقاء خديجة». قالت: فأغضبته يومًا فقلت: خديجة؟ فقال رسول الله ﷺ: «إني رُزقت حبّها».", "takhrij": "أخرجه مسلم في فضائل الصحابة: 2435، وأحمد: 6/150، والبخاري: 3818 في فضائل الصحابة."}, {"num": 25, "text": "من حديث علي رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «خير نسائها مريم ابنة عمران وخير نسائها خديجة بنت خويلد». وأشار وكيع إلى السماء والأرض.", "takhrij": "أخرجه البخاري في المناقب: 3815، ومسلم في فضائل الصحابة: 2430، وأحمد: 1/84، والترمذي: 3877."}, {"num": 26, "heading": "الفصل التاسع: بناء الكعبة وتحكيم النبي ﷺ", "text": "من حديث جابر رضي الله عنه قال: لمّا بُنيت الكعبة ذهب النبيّ ﷺ وعباس ينقلان الحجارة، فقال عباس للنبيّ ﷺ: اجعل إزارك على عاتقك من الحجارة. ففعل، فسقط مغشيًّا عليه، فما رُئي بعد ذلك عاريًا.", "takhrij": "أخرجه البخاري في الحيض: 364، وفي الحج: 1582، ومسلم في الآثار: 340، وأحمد: 3/310."}, {"num": 27, "text": "من حديث عبد الله بن عمرو رضي الله عنهما قال: إن قريشًا حين جدّدت بناء الكعبة أشكل عليهم وضع الحجر الأسود، فاتّفقوا على أن يُحكِّموا أوّل من يدخل عليهم، فكان أوّل من دخل رسول الله ﷺ. فلمّا رأوه قالوا: هذا الأمين رضينا بحكمه. فأمر بالحجر فوُضع في ثوب، ثم أمر سيّد كل قبيلة أن يأخذ بطرف الثوب، ثم وضعه هو ﷺ بيده الشريفة في مكانه.", "takhrij": "أخرجه أبو داود في المراسيل: 488، وابن إسحاق في السيرة: 1/209، والبيهقي في الدلائل: 2/50. وإسناده حسن."}]},
+  2: {"id": 2, "title": "الباب الثاني: البعثة النبوية", "hadiths": [{"num": 17, "heading": "الفصل الأول: بداية الوحي", "text": "من حديث عائشة رضي الله عنها قالت: أوّل ما بُدئ به رسول الله ﷺ من الوحي الرؤيا الصالحة في النوم، فكان لا يرى رؤيا إلا جاءت مثل فلق الصبح، ثم حُبِّب إليه الخلاء، وكان يخلو بغار حراء فيتحنّث فيه -وهو التعبّد- الليالي ذوات العدد قبل أن ينزع إلى أهله، ويتزوّد لذلك، ثم يرجع إلى خديجة فيتزود لمثلها، حتى جاءه الحق وهو في غار حراء، فجاءه الملك فقال: اقرأ. قال: ما أنا بقارئ. قال: فأخذني فغطّني حتى بلغ مني الجهد، ثم أرسلني فقال: اقرأ. قال: ما أنا بقارئ. فأخذني فغطّني الثانية حتى بلغ مني الجهد، ثم أرسلني فقال: اقرأ. قال: ما أنا بقارئ. فأخذني فغطّني الثالثة، ثم أرسلني فقال: ﴿اقرأ باسم ربك الذي خلق، خلق الإنسان من علق، اقرأ وربك الأكرم﴾. فرجع بها رسول الله ﷺ يرجف فؤاده، فدخل على خديجة بنت خويلد رضي الله عنها فقال: زمّلوني زمّلوني. فزمّلوه حتى ذهب عنه الرَّوع. فقال لخديجة وأخبرها الخبر: لقد خشيت على نفسي. فقالت خديجة: كلا، والله لا يُخزيك الله أبدًا؛ إنك لتصل الرحم، وتحمل الكَلَّ، وتكسب المعدوم، وتقري الضيف، وتُعين على نوائب الحق.", "takhrij": "أخرجه البخاري في بدء الوحي: 3، ومسلم في الإيمان: 160، وأحمد: 6/153، والبيهقي في الدلائل: 2/135-138."}, {"num": 18, "text": "من حديث جابر بن عبد الله رضي الله عنهما أنه سمع رسول الله ﷺ يحدّث عن فترة الوحي قال: «فبينا أنا أمشي سمعت صوتًا من السماء، فرفعت بصري فإذا الملك الذي جاءني بحراء جالسٌ على كرسيٍّ بين السماء والأرض، فجُئثتُ منه رُعبًا، فرجعت فقلت: زمّلوني زمّلوني. فأنزل الله تعالى: ﴿يا أيها المدثر، قم فأنذر، وربك فكبّر، وثيابك فطهّر، والرجز فاهجر﴾. فحمي الوحي وتتابع».", "takhrij": "أخرجه البخاري في التفسير: 4922، 4924، ومسلم في الإيمان: 161، وأحمد: 3/325."}, {"num": 19, "heading": "المبحث الأول: كيفية نزول الوحي", "text": "من حديث عائشة رضي الله عنها أن الحارث بن هشام رضي الله عنه سأل رسول الله ﷺ فقال: يا رسول الله كيف يأتيك الوحي؟ فقال رسول الله ﷺ: «أحيانًا يأتيني مثل صلصلة الجرس وهو أشدّه عليّ، فيُفصم عني وقد وعيت عنه ما قال، وأحيانًا يتمثّل لي الملك رجلًا فيكلّمني فأعي ما يقول». قالت عائشة: ولقد رأيته ينزل عليه الوحي في اليوم الشديد البرد فيُفصم عنه وإن جبينه ليتفصّد عرقًا.", "takhrij": "أخرجه البخاري في بدء الوحي: 2، ومسلم في الفضائل: 2333، وأحمد: 6/158، والترمذي: 3634."}, {"num": 20, "text": "من حديث عبد الله بن عمرو بن العاص رضي الله عنهما قال: سمعت رسول الله ﷺ يقول: «إن الله لا يقبض العلم انتزاعًا ينتزعه من العباد، ولكن يقبض العلم بقبض العلماء، حتى إذا لم يُبقِ عالمًا اتخذ الناس رؤوسًا جهّالًا فسُئلوا فأفتوا بغير علم فضلّوا وأضلّوا».", "takhrij": "أخرجه البخاري في العلم: 100، ومسلم في العلم: 2673، والترمذي: 2652، وابن ماجه: 52."}, {"num": 21, "heading": "الفصل الثاني: أولياء الله الذين بادروا إلى الإسلام", "text": "من حديث عمرو بن عبسة رضي الله عنه قال: كنت وأنا في الجاهلية أظنّ أن الناس على ضلالة وأنهم ليسوا على شيء وهم يعبدون الأوثان، فسمعت برجل بمكة يُخبر أخبارًا، فقعدت على راحلتي فقدمت عليه، فإذا رسول الله ﷺ مستخفيًا جرآء عليه قومه، فتلطّفت حتى دخلت عليه بمكة، فقلت له: ما أنت؟ قال: «أنا نبيٌّ». فقلت: وما نبيّ؟ قال: «أرسلني الله». فقلت: وبأيّ شيء أرسلك؟ قال: «أرسلني بصلة الأرحام، وكسر الأوثان، وأن يُوحَّد الله لا يُشرك به شيء». قلت له: فمن معك على هذا؟ قال: «حرٌّ وعبد»، ومعه يومئذٍ أبو بكر وبلال رضي الله عنهما.", "takhrij": "أخرجه مسلم في صلاة المسافرين: 832، وأحمد: 4/111-113، وابن خزيمة: 2، والبيهقي في الدلائل: 2/152."}, {"num": 22, "text": "من حديث علي رضي الله عنه قال: إن النبي ﷺ لمّا أراد أن يُظهر الإسلام كفّ حتى نزل عليه جبريل فقال: ﴿وأنذر عشيرتك الأقربين﴾ فأمر رسول الله ﷺ عليًّا أن يصنع طعامًا ويدعو بني هاشم، فجاءوا وهم يومئذٍ أربعون رجلًا أو نحوهم. فلمّا أكلوا قال: «يا بني عبد المطلب، إني والله ما أعلم شابًّا في العرب جاء قومه بأفضل مما جئتكم به، جئتكم بخير الدنيا والآخرة، وقد أمرني الله تعالى أن أدعوكم إليه، فأيّكم يؤازرني على هذا الأمر على أن يكون أخي ووصيّي وخليفتي فيكم؟» فأحجم القوم عنها جميعًا.", "takhrij": "أخرجه أحمد في المسند: 1/111، 159، والطبراني في الكبير: 10587-10590، والبيهقي في الدلائل: 1/422، وله شواهد يتقوى بها."}, {"num": 23, "heading": "الفصل الثالث: أذى المشركين للرسول ﷺ وأصحابه", "text": "من حديث عروة بن الزبير قال: سألت عبد الله بن عمرو بن العاص: أخبرني بأشد ما صنعه المشركون برسول الله ﷺ. قال: بينا رسول الله ﷺ يُصلّي في حجر الكعبة إذ أقبل عقبة بن أبي معيط فوضع ثوبه في عنقه فخنقه خنقًا شديدًا، فأقبل أبو بكر رضي الله عنه حتى أخذ بمنكبيه فدفعه عن رسول الله ﷺ وقال: ﴿أتقتلون رجلًا أن يقول ربي الله وقد جاءكم بالبيّنات من ربكم﴾.", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3678، وفي المناقب: 3856، وأحمد: 2/204، والبيهقي في الدلائل: 2/279."}, {"num": 24, "text": "من حديث عبد الله بن مسعود رضي الله عنه قال: بينما رسول الله ﷺ يُصلّي عند البيت وأبو جهل وأصحابه جلوس -إذ قال بعضهم لبعض: أيّكم يجيء بسَلَى جزور بني فلان فيضعه على ظهر محمد إذا سجد؟ فانبعث أشقى القوم فجاء به فنظر، حتى إذا سجد النبي ﷺ وضعه على ظهره بين كتفيه. قال: فاستضحكوا وجعل بعضهم يميل على بعض من الضحك. وجعلت لا أستطيع أن أفعل شيئًا. قال: فانطلق رجل فأخبر فاطمة، فجاءت وهي جُويرية فأقبلت حتى أماطته عنه، ثم أقبلت عليهم تشتمهم. فلمّا قضى النبي ﷺ صلاته رفع صوته ثم دعا عليهم -وكان إذا دعا دعا ثلاثًا- فقال: اللهم عليك بقريش ثلاثًا.", "takhrij": "أخرجه البخاري في الوضوء: 240، وفي الصلاة: 520، ومسلم في الجهاد: 1794، وأحمد: 1/417."}, {"num": 25, "text": "من حديث خبّاب بن الأرتّ رضي الله عنه قال: شكونا إلى رسول الله ﷺ وهو متوسّد بُردةً له في ظلّ الكعبة، فقلنا: ألا تستنصر لنا؟ ألا تدعو الله لنا؟ قال: «كان الرجل فيمن قبلكم يُحفر له في الأرض فيُجعل فيها، فيُجاء بالمنشار فيُوضع على رأسه فيُجعل نصفين، وما يصرفه ذلك عن دينه، ويُمشّط بأمشاط الحديد ما دون لحمه من عظم أو عصب، وما يصرفه ذلك عن دينه. والله ليتمنّ الله هذا الأمر حتى يسير الراكب من صنعاء إلى حضرموت لا يخاف إلا الله والذئب على غنمه، ولكنكم تستعجلون».", "takhrij": "أخرجه البخاري في المناقب: 3852، وفي الإكراه: 6943، وأحمد: 5/109، 110، والبيهقي في الدلائل: 2/282."}, {"num": 26, "heading": "الفصل الرابع: الهجرة إلى الحبشة", "text": "من حديث أم سلمة رضي الله عنها في قصة الهجرة إلى الحبشة قالت: لمّا ضاقت علينا مكة وأُوذي أصحاب رسول الله ﷺ وفُتنوا، ورأى رسول الله ﷺ ذلك أمرهم بالخروج إلى أرض الحبشة، وقال: «إن بها مَلِكًا لا يُظلم عنده أحد، وهي أرض صدق حتى يجعل الله لكم فرجًا مما أنتم فيه». فخرج إليها صحابة رسول الله ﷺ وهم خمسة عشر رجلًا وامرأتان فراراً إلى الله بدينهم.", "takhrij": "أخرجه أحمد في المسند: 6/290، وأبو نعيم في الدلائل: 1/233، والبيهقي في الدلائل: 2/295. وقال الهيثمي في المجمع 6/27: رواه أحمد وفيه ابن إسحاق وهو ثقة."}, {"num": 27, "text": "من حديث جعفر بن أبي طالب رضي الله عنه لمّا سأله النجاشي عن الإسلام قال: أيها الملك كنّا قومًا أهل جاهلية نعبد الأصنام، ونأكل الميتة، ونأتي الفواحش، ونقطع الأرحام، ونسيء الجوار، ويأكل القوي منا الضعيف، فكنّا على ذلك حتى بعث الله إلينا رسولًا منا نعرف نسبه وصدقه وأمانته وعفافه، فدعانا إلى الله لنوحّده ونعبده ونخلع ما كنّا نعبد نحن وآباؤنا من دونه من الحجارة والأوثان، وأمرنا بصدق الحديث، وأداء الأمانة، وصلة الرحم، وحُسن الجوار، والكفّ عن المحارم والدماء، ونهانا عن الفواحش وقول الزور، وأكل مال اليتيم، وقذف المحصنات.", "takhrij": "أخرجه أبو داود في الخراج: 3026، وأحمد: 1/201-203، والحاكم: 2/222 وصحّحه، ووافقه الذهبي. والحديث صحيح."}, {"num": 28, "heading": "الفصل الخامس: إسلام حمزة وعمر رضي الله عنهما", "text": "من حديث عبد الله بن عباس رضي الله عنهما في قصة إسلام عمر رضي الله عنه قال: لمّا أسلم عمر قال: أيُّ قريش أنقل للحديث؟ فقيل له: جميل بن معمر الجمحي. قال: فغدا عليه، قال ابن عباس: وغدوت أتبع أثره وأنظر ما يفعل وأنا غلام أعقل كل ما رأيت. فجاء حتى وقف عليه فقال: يا جميل، إني قد أسلمت. قال: فوالله ما راجعه حتى قام يجرّ رداءه، واتّبعه عمر واتّبعته أنا، حتى إذا وقف على باب المسجد صرخ بأعلى صوته: يا معشر قريش -وهم في أنديتهم حول الكعبة- إن عمر بن الخطاب قد صبأ. قال: فقال عمر من خلفه: كذب، ولكني قد أسلمت وشهدت أن لا إله إلا الله وأن محمدًا عبده ورسوله.", "takhrij": "أخرجه أحمد في المسند: 1/17، وابن إسحاق في السيرة عند ابن هشام: 1/366-371، وابن سعد في الطبقات: 3/268. وإسناده حسن."}, {"num": 29, "text": "من حديث أبي هريرة رضي الله عنه عن النبي ﷺ قال: «اللهم أعزَّ الإسلام بأحبّ هذين الرجلين إليك: بأبي جهل أو بعمر بن الخطاب». قال: وكان أحبّهما إليه عمر.", "takhrij": "أخرجه الترمذي في المناقب: 3681 وقال: حسن صحيح غريب، وأحمد: 2/95، والحاكم: 3/83 وصحّحه، ووافقه الذهبي."}, {"num": 30, "heading": "الفصل السادس: عام الحزن", "text": "من حديث ابن عباس رضي الله عنهما قال: لمّا تُوفّيت خديجة رضي الله عنها جاءت خولة بنت حكيم امرأة عثمان بن مظعون فقالت: يا رسول الله ألا تتزوّج؟ قال: «مَن؟» قالت: إن شئت بكرًا، وإن شئت ثيّبًا. قال: «فمَن البكر؟» قالت: ابنة أحبّ خلق الله إليك، عائشة بنت أبي بكر. قال: «ومَن الثيّب؟» قالت: سودة بنت زمعة، آمنت بك واتّبعتك على ما تريد.", "takhrij": "أخرجه البخاري في النكاح: 5081، وأحمد: 6/210، والبيهقي في السنن: 7/129."}, {"num": 31, "heading": "الفصل السابع: الإسراء والمعراج", "text": "من حديث أنس بن مالك رضي الله عنه عن مالك بن صعصعة رضي الله عنه أن نبي الله ﷺ حدّثهم عن ليلة أُسري به: «بينما أنا في الحطيم -وربما قال في الحِجر- مضطجعًا إذ أتاني آتٍ فقدّ -قال: وسمعته يقول: فشقّ- ما بين هذه وهذه، فقلت للجارود وهو إلى جنبي: ما يعني به؟ قال: من ثغرة نحره إلى شعرته. وسمعته يقول: من قصّه إلى شعرته. فاستخرج قلبي، ثم أُتيت بطست من ذهب مملوءة إيمانًا، فغُسل قلبي ثم حُشي ثم أُعيد. ثم أُتيت بدابة دون البغل وفوق الحمار أبيض -فقال له الجارود: هو البراق يا أبا حمزة؟ قال أنس: نعم- يضع خطوه عند أقصى طرفه، فحُملت عليه ثم انطلق بي جبريل حتى أتى السماء الدنيا فاستفتح فقيل: من هذا؟ قال: جبريل. قيل: ومن معك؟ قال: محمد. قيل: وقد أُرسل إليه؟ قال: نعم. قيل: مرحبًا به فنِعم المجيء جاء».", "takhrij": "أخرجه البخاري في المناقب: 3887، وفي الصلاة: 349، ومسلم في الإيمان: 163، وأحمد: 4/207، والترمذي: 3346."}, {"num": 32, "text": "من حديث أبي ذرّ رضي الله عنه في حديث الإسراء قال: قال رسول الله ﷺ: «فُرجت عن سقف بيتي وأنا بمكة فنزل جبريل ففرج صدري ثم غسله بماء زمزم، ثم جاء بطست من ذهب ممتلئ حكمةً وإيمانًا فأفرغه في صدري ثم أطبقه، ثم أخذ بيدي ثم عرج بي إلى السماء الدنيا... حتى عُرضت عليّ المؤمنون فإذا هم في أحسن صورة، ثم فُرضت عليّ الصلاة خمسين صلاة -ثم قال- فلم أزل أرجع بين ربّي تبارك وتعالى وبين موسى حتى قال: يا محمد إنهن خمس صلوات كل يوم وليلة، لكل صلاة عشر، فذلك خمسون صلاة».", "takhrij": "أخرجه البخاري في الصلاة: 342، ومسلم في الإيمان: 163، وأحمد: 5/149، والترمذي: 3346."}, {"num": 33, "heading": "الفصل الثامن: فريضة الصلاة", "text": "من حديث أنس رضي الله عنه قال: قال رسول الله ﷺ: «فُرضت على الصلاة خمسون صلاة، فرجعت فقال موسى: ما فرض ربّك على أمّتك؟ قلت: خمسون صلاة. قال: ارجع إلى ربك فاسأله التخفيف فإن أمّتك لا تطيق ذلك، فإني قد بلوت بني إسرائيل وخبرتهم. قال: فرجعت إلى ربّي فقلت: يا ربّ خفّف على أمتي. فحطّ عني خمسًا. فرجعت إلى موسى فقلت: حطّ عني خمسًا، قال: إن أمتك لا تطيق ذلك فارجع إلى ربك فاسأله التخفيف. قال: فلم أزل أرجع بين ربّي وبين موسى حتى قال: يا محمد إنهن خمس صلوات في كل يوم وليلة، بكل صلاة عشر، فتلك خمسون صلاة. ومن همّ بحسنة فلم يعملها كُتبت له حسنة، فإن عملها كُتبت له عشر».", "takhrij": "أخرجه البخاري في الصلاة: 349، ومسلم في الإيمان: 162، وأحمد: 3/148، والنسائي في الصلاة: 1/220."}, {"num": 34, "heading": "الفصل التاسع: بيعة العقبة الأولى والثانية", "text": "من حديث عبادة بن الصامت رضي الله عنه قال: بايعنا رسول الله ﷺ في بيعة العقبة على ألّا نُشرك بالله شيئًا، ولا نسرق، ولا نزني، ولا نقتل أولادنا، ولا نأتي ببهتان نفتريه من بين أيدينا وأرجلنا، ولا نعصيه في معروف. فمن وفى منكم فأجره على الله، ومن أصاب من ذلك شيئًا فعوقب في الدنيا فهو كفّارة له، ومن أصاب من ذلك شيئًا فستره الله عليه فهو إلى الله: إن شاء عفا عنه وإن شاء عاقبه.", "takhrij": "أخرجه البخاري في الإيمان: 18، ومسلم في الحدود: 1709، وأحمد: 5/315، والنسائي في البيعة: 7/138."}, {"num": 35, "heading": "الفصل العاشر: موقف أبي طالب من الإسلام", "text": "من حديث سعيد بن المسيّب عن أبيه رضي الله عنه قال: لمّا حضرت أبا طالب الوفاة جاءه رسول الله ﷺ فوجد عنده أبا جهل وعبد الله بن أبي أمية، فقال رسول الله ﷺ: «يا عمّ قل لا إله إلا الله كلمةً أشهد لك بها عند الله». فقال أبو جهل وعبد الله بن أبي أمية: يا أبا طالب أترغب عن ملّة عبد المطلب؟ فلم يزل رسول الله ﷺ يعرضها عليه ويعودان بتلك المقالة حتى قال أبو طالب آخر ما كلّمهم: هو على ملّة عبد المطلب. وأبى أن يقول لا إله إلا الله. فقال النبيّ ﷺ: «والله لأستغفرنّ لك ما لم أُنه عنك». فأنزل الله: ﴿ما كان للنبيّ والذين آمنوا أن يستغفروا للمشركين﴾.", "takhrij": "أخرجه البخاري في الجنائز: 1360، ومسلم في الإيمان: 24، وأحمد: 5/433."}, {"num": 36, "heading": "الفصل الحادي عشر: موقف قريش من القرآن", "text": "من حديث ابن مسعود رضي الله عنه قال: اجتمع عند البيت ثلاثة نفر من قريش وثلاثة أخرى فقال قائلهم: أترون الله يسمع ما نقول؟ فقال بعضهم: يسمع إن جهرنا ولا يسمع إن أسررنا. وقال بعضهم: إن كان يسمع إن جهرنا فهو يسمع إن أسررنا. فأنزل الله تعالى: ﴿وما كنتم تستترون أن يشهد عليكم سمعكم ولا أبصاركم ولا جلودكم ولكن ظننتم أن الله لا يعلم كثيرًا مما تعملون﴾.", "takhrij": "أخرجه البخاري في التفسير: 4816، ومسلم في صفات المنافقين: 2775، وأحمد: 1/380."}, {"num": 37, "heading": "الفصل الثاني عشر: اقتراحات المشركين على النبي ﷺ", "text": "من حديث ابن عباس رضي الله عنهما أن عتبة بن ربيعة وكان سيّدًا جاء إلى رسول الله ﷺ فقال: يا ابن أخي، إنك منّا حيث قد علمت من السطة في العشيرة، وقد جئت قومك بأمر عظيم فرّقت جماعتهم... إلى آخر ما عرض عليه من المال والملك والتطبّب، فلمّا فرغ قرأ عليه رسول الله ﷺ: ﴿بسم الله الرحمن الرحيم، حم، تنزيل من الرحمن الرحيم...﴾ حتى بلغ السجدة فسجد، ثم قال: «قد سمعت يا أبا الوليد». فقام عتبة إلى أصحابه فقالوا: نحلف بالله لقد جاء بوجه غير الذي ذهب به.", "takhrij": "أخرجه ابن إسحاق في السيرة: 1/311-314، والبيهقي في الدلائل: 2/198. وإسناده حسن."}, {"num": 38, "text": "من حديث ابن مسعود رضي الله عنه قال: مرّ الملأ من قريش على رسول الله ﷺ وعنده صهيب وعمّار وبلال وخبّاب ونحوهم من ضعفاء المسلمين، فقالوا: يا محمد أرضيت بهؤلاء من قومك؟ أهؤلاء الذين منّ الله عليهم من بيننا؟ أنحن نكون تبعًا لهؤلاء؟ فأنزل الله: ﴿ولا تطرد الذين يدعون ربّهم بالغداة والعشي يريدون وجهه﴾.", "takhrij": "أخرجه ابن ماجه: 4127، وأحمد: 1/379، والحاكم: 2/321 وصحّحه. وقال الهيثمي: رجاله رجال الصحيح."}, {"num": 39, "heading": "الفصل الثالث عشر: صمود المستضعفين في العذاب", "text": "من حديث خبّاب بن الأرتّ رضي الله عنه قال: اشتكينا إلى رسول الله ﷺ وهو متوسّد بردًا في ظلّ الكعبة فقلت: ألا تستنصر لنا؟ ألا تدعو الله لنا؟ فجلس محمرًّا وجهه فقال: «لقد كان من قبلكم يُؤخذ الرجل فيحفر له في الأرض فيُجعل فيها، ثم يُؤتى بالمنشار فيُوضع على رأسه فيُجعل نصفين وما يصرفه ذلك عن دينه، ويُمشَّط بأمشاط الحديد ما دون عظمه من لحم وعصب وما يصرفه ذلك عن دينه».", "takhrij": "أخرجه البخاري في الإكراه: 6943، وأحمد: 5/109."}, {"num": 40, "heading": "الفصل الرابع عشر: إسلام أبي ذر الغفاري", "text": "من حديث ابن عباس رضي الله عنهما قال: لمّا بلغ أبا ذر مبعث النبيّ ﷺ قال لأخيه: اركب إلى هذا الوادي فاعلم لي علم هذا الرجل الذي يزعم أنه نبيٌّ يأتيه الخبر من السماء. فانطلق فلقيه وسمع من قوله، ثم رجع إلى أبي ذر فقال: رأيته يأمر بمكارم الأخلاق. فقال له أبو ذر: ما شفيتني فيما أردت. فتزوّد وحمل شنّةً من ماء حتى قدم مكة فلقي رسول الله ﷺ فقال: اعرض عليّ ما تقول. فعرض عليه الإسلام فأسلم مكانه.", "takhrij": "أخرجه البخاري في مناقب الأنصار: 3522، ومسلم في فضائل الصحابة: 2474، وأحمد: 5/178."}]},
+  3: {"id": 3, "title": "الباب الثالث: الهجرة إلى المدينة", "hadiths": [{"num": 35, "heading": "الفصل الأول: إذن الهجرة وتخطيط المشركين", "text": "من حديث عائشة رضي الله عنها قالت: جاء أبو بكر رضي الله عنه ذات يوم فقال: هذا يوم المسير. فقال رسول الله ﷺ: «أتعلم أن الله قد أذن لي في الخروج؟» قال: بأبي أنت، فما ذاك؟ قال: «أذن الله لي». قال أبو بكر: الصحبة يا رسول الله؟ قال: «الصحبة». قالت عائشة: فوالله ما علمت أحدًا يبكي من الفرح حتى رأيت أبا بكر يبكي يومئذٍ.", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3905، وفي مناقب الأنصار: 3917، وأحمد: 6/131. قال ابن حجر: إسناده صحيح."}, {"num": 36, "text": "من حديث ابن عباس رضي الله عنهما في قصة مكر المشركين برسول الله ﷺ قال: إن المشركين لمّا اجتمعوا في دار الندوة قال إبليس في صورة شيخ من أهل نجد: يا معشر قريش، احبسوه في وثاق ثم تربّصوا به ريب المنون. فردّ عليه أبو جهل: بل اقتلوه. فردّ الشيخ. ثم قال: بل أخرجوه من بين أظهركم. فاجتمعوا على رأي أبي جهل أن يأخذوا من كل قبيلة شابًّا فتلكم القبائل كلها تثأر بدمه فلا يقدر بنو هاشم على قتال قريش جميعها. فأتى جبريل النبي ﷺ وأخبره بذلك وأمره ألّا يبيت في مضجعه، فخرج رسول الله ﷺ وعلى بابه رجال يرصدونه فأخذ قبضةً من تراب فجعل يذرّها على رؤوسهم وهو يتلو: ﴿وجعلنا من بين أيديهم سدًّا ومن خلفهم سدًّا﴾.", "takhrij": "أخرجه ابن إسحاق وعنه ابن هشام: 1/482-486، وابن سعد في الطبقات: 1/228، والبيهقي في الدلائل: 2/466. وفيه مرسل يقويه ما رواه أبو نعيم."}, {"num": 37, "heading": "الفصل الثاني: رحلة الهجرة", "text": "من حديث أنس بن مالك رضي الله عنه عن أبي بكر رضي الله عنه قال: نظرت إلى أقدام المشركين ونحن في الغار وهم على رؤوسنا، فقلت: يا رسول الله لو أن أحدهم نظر إلى قدميه أبصرنا تحت قدميه. فقال: «يا أبا بكر ما ظنّك باثنين الله ثالثهما؟».", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3653، ومسلم في فضائل الصحابة: 2381، والترمذي: 3096 وقال: حسن صحيح."}, {"num": 38, "text": "من حديث البراء رضي الله عنه قال: اشترى أبو بكر رضي الله عنه من عازب راحلة بثلاثة عشر درهمًا، فقال أبو بكر لعازب: مُر البراء فلينقلها إليّ. فقال عازب: لا حتى تحدّثنا كيف صنعت حين خرجت مع رسول الله ﷺ؟ قال: خرجنا فأدلجنا فأحثثنا ليلتنا ويومنا حتى قام قائم الظهيرة وخلا الطريق لا يمرّ فيه أحد، فرُفعت لنا صخرة طويلة لها ظلٌّ لم تأت عليه الشمس بعد، فنزلنا عنده فعمدت إلى الصخرة فسوّيت بيدي مكانًا ثم فرشت فيه فروة ثم قلت: نَم يا رسول الله وأنا أنفض لك ما حولك.", "takhrij": "أخرجه البخاري في مناقب الأنصار: 3915، وأحمد: 1/2-4، وأبو داود في الخراج: 3022."}, {"num": 39, "text": "من حديث أسماء بنت أبي بكر رضي الله عنها قالت: لمّا خرج رسول الله ﷺ وأبو بكر أتانا ناسٌ من قريش ومنهم أبو جهل بن هشام فوقفوا على باب أبي بكر فخرجت إليهم. فقالوا: أين أبوك يا بنت أبي بكر؟ قالت: قلت: لا أدري والله أين أبي. فرفع أبو جهل يده -وكان فاحشًا خبيثًا- فلطم خدّي لطمةً طرح منها قرطي. قالت: ثم انصرفوا.", "takhrij": "أخرجه أحمد في المسند: 6/348، وابن إسحاق عند ابن هشام: 1/487، وأبو نعيم في الحلية: 2/58."}, {"num": 40, "text": "من حديث عائشة رضي الله عنها قالت: فقدمنا المدينة وقد وعك رسول الله ﷺ عدّة أيام فبدأ بمسجده فبناه، ثم أقام فينا بعد قدومه أشهرًا، قالت عائشة: لم تزل الحمّى تأخذنا معشر أهل البيت حتى أصابنا وجعٌ شديد، فقال النبي ﷺ: «اللهم حبّب إلينا المدينة كحبّنا مكة أو أشد، وصحّحها، وبارك لنا في صاعها ومدّها، وانقل حمّاها فاجعلها بالجحفة».", "takhrij": "أخرجه البخاري في فضائل المدينة: 1889، ومسلم في الحج: 1376، وأحمد: 6/92."}, {"num": 41, "heading": "الفصل الثالث: المؤاخاة بين المهاجرين والأنصار", "text": "من حديث أنس بن مالك رضي الله عنه قال: قدم عبد الرحمن بن عوف رضي الله عنه المدينة فآخى النبيّ ﷺ بينه وبين سعد بن الربيع الأنصاري، وكان سعد ذا غنى، فقال لعبد الرحمن: أقاسمك مالي نصفين وأُزوّجك. قال: بارك الله لك في أهلك ومالك، دُلَّني على السوق. فذهب إلى السوق فربح شيئًا من أقط وشيئًا من سمن، ثم تابع الغدو. فجاء ذات يوم وعليه أثر صُفرة، فقال رسول الله ﷺ: «مهيم؟» قال: تزوّجت امرأة من الأنصار. قال: «ما أصدقتها؟» قال: وزن نواة من ذهب. فقال النبي ﷺ: «أوْلِم ولو بشاة».", "takhrij": "أخرجه البخاري في مناقب الأنصار: 3937، وفي البيوع: 2048، ومسلم في النكاح: 1427، وأحمد: 3/190."}, {"num": 42, "heading": "الفصل الرابع: وثيقة المدينة", "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «إن الله حرّم مكة يوم خلق السماوات والأرض فهي حرام بحرام الله إلى يوم القيامة، وإنها لم تحلّ لأحد قبلي ولم تحلَّ لي إلا ساعة من نهار، ثم هي حرام إلى يوم القيامة، لا يُعضد شجرها، ولا يُختلى خلاها، ولا تُلتقط لُقطتها إلا لمُعرِّف. فقال العباس: يا رسول الله إلا الإذخر فإنه لقينهم ولبيوتهم. فقال: إلا الإذخر».", "takhrij": "أخرجه البخاري في الحج: 1587، ومسلم في الحج: 1353، وأحمد: 2/238."}, {"num": 43, "heading": "الفصل الخامس: تحويل القبلة", "text": "من حديث البراء رضي الله عنه قال: كنّا نصلّي مع النبي ﷺ نحو بيت المقدس ستة عشر شهرًا أو سبعة عشر شهرًا، ثم صُرفنا نحو الكعبة. فمرّ رجل على قوم من الأنصار وهم يصلّون، فقال: إن القبلة قد حُوِّلت. فمالوا كما هم نحو القبلة.", "takhrij": "أخرجه البخاري في الإيمان: 40، وفي الصلاة: 403، ومسلم في المساجد: 527، وأحمد: 4/281، والنسائي: 2/61."}, {"num": 44, "heading": "الفصل السادس: بدء الأذان", "text": "من حديث عبد الله بن زيد رضي الله عنه قال: كان رسول الله ﷺ حين قدم المدينة يجتمع الناس إليه للصلاة لوقتٍ ليس بمنادى له، فكلّمه الناس في ذلك. فذكروا البوق فكرهه لليهود، ثم ذكروا الناقوس فكرهه للنصارى. فأُري عبد الله بن زيد في تلك الليلة أن رجلًا يحمل ناقوسًا في يده فقال له: يا عبد الله تبيع الناقوس؟ قال: وما تصنع به؟ قال: ندعو به إلى الصلاة. قال: أفلا أدلّك على ما هو خير من ذلك؟ فقال له: بلى. فقال له: تقول: الله أكبر الله أكبر... فأتى عبد الله بن زيد رسول الله ﷺ فأخبره بذلك. فقال: «إن هذه لرؤيا حقٌّ إن شاء الله، فقم مع بلال فألقِ عليه ما رأيت فليؤذّن به فإن له أندى صوتًا منك».", "takhrij": "أخرجه أبو داود في الصلاة: 498-499، والترمذي: 189-190 وقال: حسن صحيح، وابن ماجه: 706، وأحمد: 4/42-43. وصحّحه ابن خزيمة وابن حبّان وابن الجارود."}, {"num": 45, "heading": "الفصل السابع: غزوة بدر الكبرى", "text": "من حديث علي بن أبي طالب رضي الله عنه قال: لمّا أن كان يوم بدر قاتل المشركون، فأسر النبي ﷺ أسارى وفيهم العبّاس عمّ النبي ﷺ، فلمّا أمسى رسول الله ﷺ سهر من أجل العبّاس. فقال أصحابه: ما لك يا رسول الله لا تنام؟ فقال: «ما بالي لا أنام وقد سمعت بكاء العبّاس». فذهبوا فأطلقوا العبّاس ووضعوا عنه القيد فنام رسول الله ﷺ.", "takhrij": "أخرجه أحمد في المسند: 1/118، والطيالسي: 85، والبيهقي في الدلائل: 3/127. وله شواهد."}, {"num": 46, "text": "من حديث ابن عباس رضي الله عنهما أن النبي ﷺ قال وهو في قُبَّته يوم بدر: «اللهم إني أنشدك عهدك ووعدك، اللهم إن شئت لم تُعبد بعد اليوم». فأخذ أبو بكر بيده وقال: حسبك يا رسول الله، فقد أَلْحَحت على ربّك. وهو ﷺ يلبس درعه، فخرج وهو يقول: ﴿سيُهزم الجمع ويُولُّون الدُّبُر﴾.", "takhrij": "أخرجه البخاري في المغازي: 3953، ومسلم في الجهاد: 1763، وأحمد: 1/228، والترمذي: 3084."}, {"num": 47, "text": "من حديث أنس رضي الله عنه في شهداء بدر قال: لمّا كان يوم بدر وظهر عليهم النبيّ ﷺ انطلق أبو جهل حتى أُسقط ورآه معاذ بن عمرو بن الجموح فضربه ضربةً أطنّ قدمه، فعمد ابنه عكرمة فضرب عضد معاذ بن عمرو حتى أتكأ يده، فجرّها معاذ حتى وطئ عليها فانتزعها، وقاتل بقية يومه. ثم أتى معاذ بن عمرو وعبد الله بن مسعود فوجدا أبا جهل صريعًا فأجهز عليه ابن مسعود وأتى به النبيَّ ﷺ فبشّره.", "takhrij": "أخرجه البخاري في المغازي: 3963، وأحمد: 3/220، وأبو داود في الجهاد: 2709."}, {"num": 48, "heading": "الفصل الثامن: غزوة أحد", "text": "من حديث أنس رضي الله عنه قال: غاب عمّي أنس بن النضر عن غزوة بدر فقال: يا رسول الله غبت عن أوّل قتال قاتلت المشركين، لئن الله أشهدني قتال المشركين ليرينّ الله ما أصنع. فلمّا كان يوم أحد انكشف المسلمون، فقال: اللهم إني أعتذر إليك ممّا صنع هؤلاء -يعني أصحابه- وأبرأ إليك ممّا صنع هؤلاء -يعني المشركين. ثم تقدّم فاستقبله سعد بن معاذ فقال: يا سعد بن معاذ، الجنة وربّ النضر، إني أجد ريحها من دون أُحد. قال سعد: فما استطعت يا رسول الله ما صنع. قال أنس: فوجدنا به بضعًا وثمانين جرحةً من بين ضربة بسيف وطعنة برمح ورمية بسهم، ووجدناه قد قُتل ومثّل به المشركون فما عرفه أحد إلا أُخته ببنانه.", "takhrij": "أخرجه البخاري في المغازي: 4048، ومسلم في الإمارة: 1903، وأحمد: 3/279."}, {"num": 49, "heading": "الفصل التاسع: غزوة بدر — الأسرى والفداء", "text": "من حديث ابن عباس رضي الله عنهما قال: كان ناس من الأسرى يوم بدر لم يكن لهم فداء فجعل رسول الله ﷺ فداءهم أن يُعلِّموا أولاد الأنصار الكتابة. قال: فجاء غلام يومًا يبكي إلى أبيه فقال: ما شأنك؟ قال: ضربني معلّمي. فقال: الخبيث يطلب بذحل بدر، والله لا تأتيه أبدًا.", "takhrij": "أخرجه أحمد في المسند: 1/247، وأبو يعلى: 2608، والبيهقي في الدلائل: 3/137. وقال الهيثمي: رجاله ثقات."}, {"num": 50, "heading": "الفصل العاشر: المنافقون في المدينة", "text": "من حديث أبي سعيد الخدري رضي الله عنه قال: كان رسول الله ﷺ يخطب فقام عبد الله بن أُبيّ فقال: لا تُنفقوا على من عند رسول الله حتى ينفضّوا، وقال: لئن رجعنا إلى المدينة ليُخرجنَّ الأعزُّ منها الأذلَّ. فقال عمر: دعني يا رسول الله أضرب عنق هذا المنافق. فقال النبيّ ﷺ: «دعه، لا يتحدّث الناس أن محمدًا يقتل أصحابه».", "takhrij": "أخرجه البخاري في التفسير: 4907، ومسلم في صفات المنافقين: 2776، وأحمد: 3/39."}, {"num": 51, "heading": "الفصل الحادي عشر: غزوة أحد — شهادة حمزة", "text": "من حديث كعب بن مالك رضي الله عنه قال: كان وحشي غلامًا لجبير بن مطعم، وكان عمّه طُعيمة بن عدي قد قُتل ببدر، فقال له مولاه جبير: إن قتلت حمزة عمّ محمد فأنت حرٌّ. قال وحشي: خرجت مع الناس إلى أُحد فلمّا التقى الناس خرجت أنظر حمزة فرأيته في وسط الناس كالجمل الأورق يهدّ الناس هدًّا، فاستتبعت بشجرة فلمّا دنا منّي رميته بحربتي فأضعها في ثُنَّته حتى خرجت من بين وركيه، فكان ذلك العهد به.", "takhrij": "أخرجه البخاري في المغازي: 4072، وأحمد: 3/491، والبيهقي في الدلائل: 3/260."}, {"num": 52, "text": "من حديث أنس رضي الله عنه أن رسول الله ﷺ قال يوم أحد حين انكشف المسلمون: «اللهم ليس لهم أن يعلونا». ثم قال ﷺ: «مَن يردّهم فله الجنة». فجاء أبو دجانة فجعل يتترّس على رسول الله ﷺ بظهره والنبل يقع فيه وهو لا يتحرّك حتى كُثِّف الرجلُ بالنبل.", "takhrij": "أخرجه البخاري في المغازي: 4065، وأحمد: 3/201، وأبو داود في الجهاد: 2662."}, {"num": 53, "heading": "الفصل الثاني عشر: ثبات النبي ﷺ يوم أحد", "text": "من حديث سهل بن سعد رضي الله عنه قال: لمّا كُسرت رُباعية النبيّ ﷺ يوم أُحد وشُجَّ وجهه جعل يمسح الدم ويقول: «كيف يُفلح قوم شجّوا نبيّهم وكسروا رُباعيّته وهو يدعوهم إلى الله؟». فأنزل الله: ﴿ليس لك من الأمر شيء أو يتوب عليهم أو يُعذِّبهم فإنهم ظالمون﴾.", "takhrij": "أخرجه البخاري في المغازي: 4070، ومسلم في الجهاد: 1791، وأحمد: 5/333."}, {"num": 54, "heading": "الفصل الثالث عشر: غزوة حمراء الأسد", "text": "من حديث جابر رضي الله عنه قال: لمّا انصرف المشركون يوم أُحد قال النبيّ ﷺ: «استووا حتى أُثني على ربّي». فصارت صفوفًا، ثم قال: «اللهم لك الحمد كلّه، اللهم لا قابض لما بسطت ولا باسط لما قبضت، ولا هادي لمن أضللت ولا مُضلَّ لمن هديت، ولا مُعطي لما منعت ولا مانع لما أعطيت، ولا مُقرِّب لمن باعدت ولا مُبعِّد لمن قرّبت».", "takhrij": "أخرجه أحمد: 3/282، وابن حبّان: 1770، والحاكم: 3/235 وصحّحه. وقال الهيثمي: رجاله رجال الصحيح."}, {"num": 55, "heading": "الفصل الرابع عشر: سريّة بئر معونة", "text": "من حديث أنس رضي الله عنه قال: دعا رسول الله ﷺ على الذين قتلوا أصحاب بئر معونة شهرًا في صلاة الغداة، وذلك بدأ القنوت. وما كنّا نقنت. وقال أنس: بعث رسول الله ﷺ سبعين رجلًا يقال لهم القرّاء لأناس من المشركين بينهم وبين رسول الله ﷺ عهد فغدروا بهم فقتلوهم.", "takhrij": "أخرجه البخاري في المغازي: 4094، ومسلم في المساجد: 677، وأحمد: 3/153."}, {"num": 56, "heading": "الفصل الخامس عشر: غزوة ذات الرقاع وصلاة الخوف", "text": "من حديث صالح بن خوّات عمّن صلّى مع النبيّ ﷺ صلاة الخوف يوم ذات الرقاع: أن طائفةً صفّت معه وطائفةٌ وجاه العدوّ، فصلّى بالتي معه ركعةً ثم ثبت قائمًا وأتمّوا لأنفسهم، ثم انصرفوا فصفّوا وجاه العدوّ، وجاءت الطائفة الأخرى فصلّى بهم الركعة التي بقيت، ثم ثبت جالسًا وأتمّوا لأنفسهم ثم سلّم بهم.", "takhrij": "أخرجه البخاري في الخوف: 4129، ومسلم في صلاة المسافرين: 842، وأبو داود: 1236."}]},
+  4: {"id": 4, "title": "الباب الرابع: المرحلة المدنية والغزوات", "hadiths": [{"num": 49, "heading": "الفصل الأول: غزوة الخندق (الأحزاب)", "text": "من حديث جابر بن عبد الله رضي الله عنهما قال: لمّا حُفر الخندق رأيت برسول الله ﷺ خمصًا شديدًا، فانكفأت إلى امرأتي فقلت: هل عندك شيء؟ فإني رأيت برسول الله ﷺ خمصًا شديدًا. فأخرجت جرابًا فيه صاع من شعير، ولنا بُهيمة داجن فذبحتها وطحنت ففرغت إلى فراغي، وقطّعتها في البُرمة، ثم وليت إلى رسول الله ﷺ فقلت: يا رسول الله، ذبحنا بُهيمة لنا وطحنت صاعًا من شعير، فتعال أنت ونفر معك. فقال النبي ﷺ: «يا أهل الخندق إن جابرًا قد صنع سُؤرًا فحيَّ هَلًا بكم» فقال رسول الله ﷺ: «لا تنزلنّ بُرمتكم ولا تخبزنّ عجينتكم حتى أجيء». فجئت وجاء رسول الله ﷺ يقدم الناس حتى جئت امرأتي فقالت: بك وبك. فقلت: قد فعلت الذي قلت. فأخرجت له عجينتنا فبسق فيها وبارك، ثم عمد إلى بُرمتنا فبسق وبارك ثم قال: «ادعي خابزةً فلتخبز معك، واقدحي من بُرمتكم ولا تُنزلوها» وهم ألف فأقسم بالله لأكلوا حتى تركوه وانحرفوا، وإن بُرمتنا لتغطّ كما هي وإن عجيننا ليُخبز كما هو.", "takhrij": "أخرجه البخاري في المغازي: 4102، ومسلم في الأشربة: 2039، وأحمد: 3/328."}, {"num": 50, "text": "من حديث سهل بن سعد رضي الله عنه في قصة الخندق قال: جعل المهاجرون والأنصار يحفرون الخندق في غداة باردة فلم يكن لهم عبيد يعملون ذلك لهم، فلمّا رأى رسول الله ﷺ ما بهم من النصب والجوع قال: «اللهم لا عيش إلا عيش الآخرة فاغفر للأنصار والمهاجرة». فقالوا مجيبين له: نحن الذين بايعوا محمدًا / على الجهاد ما بقينا أبدا. وكان رسول الله ﷺ يحثو التراب ويقول: «والله لولا أنت ما اهتدينا / ولا تصدّقنا ولا صلّينا / فأنزلن سكينةً علينا / وثبّت الأقدام إن لاقينا / إن الألى قد بغوا علينا / إذا أرادوا فتنةً أبينا».", "takhrij": "أخرجه البخاري في الجهاد: 2961، وفي المغازي: 4099، ومسلم في الجهاد: 1803."}, {"num": 51, "text": "من حديث أبي هريرة رضي الله عنه قال: كنّا مع رسول الله ﷺ في حَفر الخندق فمررنا بصخرة شديدة فجاء رسول الله ﷺ وأخذ المعول فقال: «بسم الله» ثم ضرب ضربةً فكسر ثُلُثها وقال: «الله أكبر أُعطيت مفاتيح الشام والله إني لأبصر قصورها الحمر الآن». ثم ضرب أخرى فكسر ثُلُثها الآخر فقال: «الله أكبر أُعطيت فارس والله إني لأبصر قصر المدائن الأبيض». ثم ضرب الثالثة فكسر بقيّتها فقال: «الله أكبر أُعطيت اليمن والله إني لأبصر أبواب صنعاء من مكاني هذا».", "takhrij": "أخرجه النسائي في الكبرى: 8840، وأحمد: 2/341، والحاكم: 3/32 وصحّحه، ووافقه الذهبي. وقال الهيثمي: رجاله رجال الصحيح."}, {"num": 52, "heading": "الفصل الثاني: غزوة بني قريظة", "text": "من حديث عائشة رضي الله عنها قالت: لمّا رجع رسول الله ﷺ من الخندق ووضع السلاح واغتسل، أتاه جبريل عليه السلام وعلى رأسه العمامة وهو على بغلة، فقال: أقد وضعت السلاح؟ والله ما وضعناه، فاخرج إليهم. فقال رسول الله ﷺ: «فأين؟» فأشار إلى بني قريظة. فخرج رسول الله ﷺ إليهم.", "takhrij": "أخرجه البخاري في المغازي: 4117، ومسلم في الجهاد: 1769، وأحمد: 6/58."}, {"num": 53, "heading": "الفصل الثالث: غزوة بني المصطلق وحادثة الإفك", "text": "من حديث عائشة رضي الله عنها في قصة الإفك قالت: كان رسول الله ﷺ إذا أراد سفرًا أقرع بين نسائه، فأيّتهن خرج سهمها خرج بها معه. قالت عائشة: فأقرع بيننا في غزوة غزاها فخرج فيها سهمي، فخرجت مع رسول الله ﷺ بعد ما نزل الحجاب... فلمّا فرغ رسول الله ﷺ من غزوته تلك وقفل ودنونا من المدينة آذن بالرحيل ليلًا، فنهضت حين آذنوا بالرحيل فمشيت حتى جاوزت الجيش، فلمّا قضيت شأني أقبلت إلى الرحل فلمست صدري فإذا عِقد لي من جزع أظفار قد انقطع، فرجعت فالتمست عقدي فحبسني ابتغاؤه. وأقبل الرهط الذين كانوا يرحلون لي فاحتملوا هودجي فرحلوه على بعيري الذي كنت أركب، وهم يحسبون أني فيه، وذهبوا بالبعير.", "takhrij": "أخرجه البخاري في المغازي: 4141، ومسلم في التوبة: 2770، وأحمد: 6/194، والترمذي: 3179."}, {"num": 54, "heading": "الفصل الرابع: صلح الحديبية", "text": "من حديث المسور بن مخرمة رضي الله عنه ومروان بن الحكم قالا: خرج رسول الله ﷺ زمن الحديبية في بضع عشرة مائة من أصحابه، حتى إذا كانوا بذي الحليفة قلّد رسول الله ﷺ الهدي وأشعره وأحرم منها بعمرة، وبعث عينًا له من خزاعة، وسار رسول الله ﷺ حتى إذا كان بغدير الأشطاط أتاه عينه قال: إن قريشًا جمعوا لك جموعًا وقد جمعوا لك الأحابيش وهم مقاتلوك وصادُّوك عن البيت ومانعوك. فقال رسول الله ﷺ: «أشيروا أيها الناس عليّ: أترون أن نميل إلى عيالهم وذراري هؤلاء الذين يريدون أن يصدّونا؟ فإن يأتونا كان الله عزّ وجلّ قد قطع عيناً من المشركين، وإلا تركناهم محروبين. أم ترون أن نؤمَّ البيت فمن صدّنا عنه قاتلناه؟».", "takhrij": "أخرجه البخاري في الشروط: 2731، وفي المغازي: 4178، وأبو داود في الجهاد: 2765، وأحمد: 4/323."}, {"num": 55, "text": "من حديث أبي وائل قال سهل بن حنيف رضي الله عنه يوم صفّين: اتّهموا رأيكم، فوالله لقد رأيتُني يوم أبي جندل ولو أستطيع أن أردَّ على رسول الله ﷺ أمره لرددته. والله ما وضعنا سيوفنا على عواتقنا منذ أسلمنا إلا إلى أمر قد أضاءنا إلا أن هذا الأمر قد أفضى بنا إلى أن نُطفئ نوره، قال أبو وائل: فشهدت الحديبية ولقيت أبا جندل يوم الحديبية وهو في الحديد، فأمّا إذ بايعنا النبيَّ ﷺ فلم يأب أحد منّا ورضينا، فقال رسول الله ﷺ: «إن هؤلاء القوم قد كانوا على ما أنتم عليه من الإسلام وسيكون لهم نصيب».", "takhrij": "أخرجه البخاري في الشروط: 2734، ومسلم في الجهاد: 1785، وأحمد: 3/487."}, {"num": 56, "heading": "الفصل الخامس: غزوة خيبر", "text": "من حديث سلمة بن الأكوع رضي الله عنه قال: غزونا مع رسول الله ﷺ خيبر فلمّا واجه القوم عمر بن الخطاب فقال عمر: يا رسول الله ألا تعطي علمك رجلًا هو أحبّ إليك منّي؟ قال: «لأعطينّ الراية رجلًا يحبّ الله ورسوله ويحبّه الله ورسوله». فدعا رسول الله ﷺ عليًّا فأعطاه إيّاه. فقال علي: يا رسول الله أقاتلهم حتى يكونوا مثلنا؟ فقال: «انفُذ على رِسلك حتى تنزل بساحتهم ثم ادعُهم إلى الإسلام وأخبرهم بما يجب عليهم، فوالله لأن يهدي الله بك رجلًا واحدًا خير لك من حُمر النعم».", "takhrij": "أخرجه البخاري في المغازي: 4210، ومسلم في الفضائل: 2406، وأحمد: 4/51."}, {"num": 57, "text": "من حديث أنس رضي الله عنه أن النبي ﷺ أتى خيبر ليلًا، وكان إذا أتى قومًا بليل لا يُغير حتى يُصبح، فلمّا أصبح خرجت يهود بمساحيهم ومكاتلهم فلمّا رأوا النبيّ ﷺ قالوا: محمد والله، محمد والخميس. فقال النبي ﷺ: «الله أكبر خربت خيبر، إنّا إذا نزلنا بساحة قوم فساء صباح المنذرين».", "takhrij": "أخرجه البخاري في المغازي: 4197، ومسلم في الجهاد: 1365، وأحمد: 3/174."}, {"num": 58, "heading": "الفصل السادس: فتح مكة", "text": "من حديث ابن عباس رضي الله عنهما قال: إن رسول الله ﷺ خرج عام الفتح في رمضان، فصام حتى بلغ الكديد ثم أفطر. وكان صحابة رسول الله ﷺ يتبعون الأحدث فالأحدث من أمره.", "takhrij": "أخرجه البخاري في الصوم: 1944، ومسلم في الصيام: 1113، والترمذي: 713."}, {"num": 59, "text": "من حديث أبي هريرة رضي الله عنه قال: بعث رسول الله ﷺ خيلًا قِبَل نجد فجاءت برجل من بني حنيفة يُقال له ثُمامة بن أُثال سيّد أهل اليمامة، فربطوه بسارية من سواري المسجد. فخرج إليه رسول الله ﷺ فقال: «ماذا عندك يا ثُمامة؟» فقال: عندي يا محمد خير. إن تقتل تقتل ذا دم، وإن تُنعم تُنعم على شاكر، وإن كنت تريد المال فسَلْ تُعطَ ما شئت. فتركه رسول الله ﷺ حتى كان بعد الغد فقال: «ما عندك يا ثُمامة؟» فقال: ما قلت لك. فتركه، حتى كان الغد فقال: «ما عندك يا ثُمامة؟» فقال: عندي ما قلت لك. فقال: «أطلقوا ثُمامة». فانطلق إلى نخل قريب من المسجد فاغتسل ثم دخل المسجد فقال: أشهد أن لا إله إلا الله وأن محمدًا رسول الله.", "takhrij": "أخرجه البخاري في المغازي: 4372، ومسلم في الجهاد: 1764، والنسائي: 7/108."}, {"num": 60, "text": "من حديث أبي شريح العدوي رضي الله عنه أنه قال لعمرو بن سعيد وهو يبعث البعوث إلى مكة: ائذن لي أيّها الأمير أُحدِّثك قولًا قام به رسول الله ﷺ الغد من يوم الفتح سمعته أذناي ووعاه قلبي وأبصرته عيناي حين تكلّم به. إن مكة حرّمها الله ولم يُحرِّمها الناس، فلا يحلّ لامرئ يؤمن بالله واليوم الآخر أن يسفك بها دمًا ولا يعضد بها شجرة، فإن أحد ترخَّص بقتال رسول الله ﷺ فيها فقولوا: إن الله أذن لرسوله ولم يأذن لكم.", "takhrij": "أخرجه البخاري في العلم: 104، وفي الجزية: 3189، ومسلم في الحج: 1354، وأحمد: 6/385."}, {"num": 61, "heading": "الفصل السابع: غزوة حنين", "text": "من حديث أبي قتادة رضي الله عنه قال: لمّا كان يوم حنين نظرت إلى رجل من المسلمين يُقاتل رجلًا من المشركين وآخر من المشركين يختله من ورائه ليقتله، فأسرعت إلى الذي يختله، فرفع يده ليضربني وأضرب يده فقطعتها، ثم أخذني فضمّني ضمًّا شديدًا حتى تخوّفت، ثم تركني وانحلَّ، ودفعته ثم قتلته. وانهزم المسلمون وانهزمت معهم. فإذا بعمر بن الخطاب في الناس، فقلت له: ما شأن الناس؟ قال: أمر الله. ثم ارتدّ الناس وجلس رسول الله ﷺ. فقال حين وضعت الحرب أوزارها: «من قتل قتيلًا له عليه بيّنة فله سلَبه».", "takhrij": "أخرجه البخاري في المغازي: 4321، ومسلم في الجهاد: 1751، وأبو داود في الجهاد: 2717."}, {"num": 62, "text": "من حديث عبد الله بن مسعود رضي الله عنه قال: كأنّي أنظر إلى النبيّ ﷺ يحكي نبيًّا من الأنبياء، ضربه قومه فأدموه، وهو يمسح الدم عن وجهه ويقول: «اللهم اغفر لقومي فإنهم لا يعلمون».", "takhrij": "أخرجه البخاري في أحاديث الأنبياء: 3477، ومسلم في الجهاد: 1792، وأحمد: 1/455."}, {"num": 63, "heading": "الفصل الثامن: غزوة تبوك", "text": "من حديث كعب بن مالك رضي الله عنه في قصة تخلّفه عن غزوة تبوك قال: لم أتخلّف عن رسول الله ﷺ في غزوة غزاها قط إلا في غزوة تبوك، غير أني قد تخلّفت في غزوة بدر، ولم يُعاتَب أحد تخلّف عنها، إنما خرج رسول الله ﷺ والمسلمون يريدون عير قريش، حتى جمع الله بينهم وبين عدوّهم على غير ميعاد. ولقد شهدت مع رسول الله ﷺ ليلة العقبة حين تواثقنا على الإسلام وما أُحبّ أن لي بها مشهد بدر، وإن كانت بدر أذكر في الناس منها.", "takhrij": "أخرجه البخاري في المغازي: 4418، ومسلم في التوبة: 2769، وأحمد: 3/456."}, {"num": 64, "text": "من حديث أنس رضي الله عنه أن رسول الله ﷺ قال في شأن المتخلّفين عن تبوك من المنافقين: «إن بالمدينة لأقوامًا ما سرتم مسيرًا، ولا قطعتم واديًا إلا كانوا معكم». قالوا: يا رسول الله وهم بالمدينة؟ قال: «وهم بالمدينة، حبسهم العذر».", "takhrij": "أخرجه البخاري في المغازي: 4423، وأحمد: 3/219، والحاكم: 2/111 وصحّحه."}, {"num": 65, "heading": "الفصل التاسع: إسلام كعب بن زهير", "text": "من حديث ابن المسيّب مرسلًا قال: لمّا فتح النبي ﷺ مكة هرب كعب بن زهير وأخوه بجير، فكتب بجير إلى أخيه كعب: إنه لا ينجو منه إلا من أسلم، وإن النبيّ ﷺ قتل رجالًا بمكة ممّن كانوا يُؤذونه وهجوه، وإن شعراء قريش الذين بقوا قد قدموا فأسلموا، فاقدم فإنّه لا يقتل أحدًا جاء تائبًا. فقدم كعب بن زهير حتى أتى أبا بكر رضي الله عنه فأدخله على النبي ﷺ فأسلم وأنشده قصيدته المشهورة التي مطلعها: بانت سُعاد فقلبي اليوم متبول / مُتيَّم إثرها لم يُفدَ مكبول. فلمّا بلغ قوله يمدح النبي ﷺ خلع النبيُّ ﷺ بُردته فألبسه إيّاها.", "takhrij": "أخرجه أبو داود في الأدب: 5015 مرسلًا، والبيهقي في الدلائل: 5/19. وإسناده حسن."}, {"num": 66, "heading": "الفصل العاشر: صلح الحديبية — بيعة الرضوان", "text": "من حديث عبد الله بن أبي أوفى رضي الله عنه أن رسول الله ﷺ حين اعتمر أتى مكة ونزل في ظاهرها، فأرسلت إليه قريش أن: ادخل المسجد ولا تُدخل مكة. فأبى أن يدخل حتى يدخل معه ناس من أصحابه لأنه كان لا يثق بهم وقال: «إن لم يُعطوا ذلك قاتلناهم». فاتّفقوا على ذلك ودخل وطاف بالبيت وأصحابه.", "takhrij": "أخرجه البخاري في المغازي: 4180، وأحمد: 4/353."}, {"num": 67, "text": "من حديث جابر رضي الله عنه أن رسول الله ﷺ قال يوم الحديبية: «أنتم خير أهل الأرض». وكانوا ألفًا وأربعمائة.", "takhrij": "أخرجه البخاري في المغازي: 4154، ومسلم في الإمارة: 1856، وأحمد: 3/329."}, {"num": 68, "heading": "الفصل الحادي عشر: رسائل النبي ﷺ إلى الملوك", "text": "من حديث أنس بن مالك رضي الله عنه أن نبيّ الله ﷺ كتب إلى كسرى وقيصر والنجاشي وكل جبّار يدعوهم إلى الله تعالى. وليس بالنجاشي الذي صلّى عليه النبيّ ﷺ.", "takhrij": "أخرجه مسلم في الجهاد: 1774، وأحمد: 3/441."}, {"num": 69, "text": "من حديث أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «إذا هلك كسرى فلا كسرى بعده، وإذا هلك قيصر فلا قيصر بعده، والذي نفسي بيده لتُنفقنّ كنوزهما في سبيل الله».", "takhrij": "أخرجه البخاري في المناقب: 3618، ومسلم في الفتن: 2918، وأحمد: 2/233."}, {"num": 70, "heading": "الفصل الثاني عشر: غزوة مؤتة", "text": "من حديث عبد الله بن عمر رضي الله عنهما قال: أمَّر رسول الله ﷺ على جيش مؤتة زيدَ بن حارثة فقال: «إن قُتل زيد فجعفر، وإن قُتل جعفر فعبد الله بن رواحة». فلقوا العدوّ فقاتلوا حتى قُتل زيد، فأخذ الراية جعفر فقاتل حتى قُتل، ثم أخذها عبد الله بن رواحة فأُصيب. ثم أخذ الراية خالد بن الوليد من غير إمرة ففتح الله عليه.", "takhrij": "أخرجه البخاري في المغازي: 4261، وأحمد: 2/134."}, {"num": 71, "text": "من حديث أنس رضي الله عنه قال: نعى رسول الله ﷺ زيدًا وجعفرًا وابن رواحة قبل أن يأتيه خبرهم وعيناه تذرفان. قال: «أخذ الراية زيد فأُصيب، ثم أخذها جعفر فأُصيب، ثم أخذها ابن رواحة فأُصيب» -وعيناه تذرفان- «حتى أخذها سيف من سيوف الله حتى فتح الله عليهم».", "takhrij": "أخرجه البخاري في المغازي: 4262، وأحمد: 3/113، والترمذي: 3763."}, {"num": 72, "heading": "الفصل الثالث عشر: فتح مكة — خطبة النبي ﷺ في الكعبة", "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ يوم فتح مكة: «لا هجرة بعد الفتح ولكن جهاد ونيّة، وإذا استُنفرتم فانفروا».", "takhrij": "أخرجه البخاري في الجهاد: 2825، ومسلم في الإمارة: 1864، وأبو داود: 2480."}, {"num": 73, "text": "من حديث ابن عمر رضي الله عنهما قال: دخل رسول الله ﷺ البيت يوم الفتح ومعه أسامة بن زيد وعثمان بن طلحة وبلال. ثم أُغلق الباب فمكثوا فيه، ففتح الباب فكنت أوّل من ولج فلقيت بلالًا فسألته: أين صلّى رسول الله ﷺ؟ فقال: بين العمودين المقدّمين. ونسيت أن أسأله كم صلّى.", "takhrij": "أخرجه البخاري في الصلاة: 397، ومسلم في الحج: 1329، وأحمد: 2/5."}, {"num": 74, "heading": "الفصل الرابع عشر: إسلام أبي سفيان وهند", "text": "من حديث ابن عباس رضي الله عنهما قال: جاء أبو سفيان بن حرب إلى رسول الله ﷺ قبل فتح مكة فقال: يا رسول الله أعطني ثلاثًا. قال: «نعم». قال: عندي أحسن العرب وأجمله أمّ حبيبة بنت أبي سفيان أُزوّجكها. قال: «نعم». قال: ومعاوية تجعله كاتبًا بين يديك. قال: «نعم». قال: وتؤمّرني حتى أُقاتل الكفّار كما كنت أُقاتل المسلمين. قال: «نعم».", "takhrij": "أخرجه مسلم في فضائل الصحابة: 2501، وأحمد: 1/230، وأبو داود: 2783."}, {"num": 75, "heading": "الفصل الخامس عشر: غزوة الطائف", "text": "من حديث عبد الله بن عمرو رضي الله عنهما قال: حاصر رسول الله ﷺ أهل الطائف فلم يفتحها فقال: «إنّا قافلون إن شاء الله». فقال بعض الصحابة: نقفل ولا نفتحه؟ فقال: «فاغدوا على القتال». فغدوا فأصابهم جراح فقال: «إنّا قافلون غدًا إن شاء الله». فسُرّوا. فضحك رسول الله ﷺ.", "takhrij": "أخرجه البخاري في المغازي: 4325، وأحمد: 2/218."}]},
+  5: {"id": 5, "title": "الباب الخامس: حجة الوداع وأخلاق النبي ﷺ", "hadiths": [{"num": 66, "heading": "الفصل الأول: حجة الوداع", "text": "من حديث جابر بن عبد الله رضي الله عنهما في وصف حجة النبي ﷺ قال: إن رسول الله ﷺ مكث تسع سنين لم يحجّ، ثم أُذِّن في الناس في العاشرة أن رسول الله ﷺ حاجٌّ. فقدم المدينة بشرٌ كثير كلهم يلتمس أن يأتمّ برسول الله ﷺ ويعمل مثل عمله. فخرجنا معه حتى أتينا ذا الحُليفة، فولدت أسماء بنت عُميس محمد بن أبي بكر، فأرسلت إلى رسول الله ﷺ: كيف أصنع؟ قال: «اغتسلي واستثفري بثوب وأحرمي». فصلى رسول الله ﷺ في المسجد ثم ركب القصواء حتى إذا استوت به ناقته على البيداء نظرت إلى مدّ بصري بين يديه من راكب وماشٍ وعن يمينه مثل ذلك وعن يساره مثل ذلك ومن خلفه مثل ذلك ورسول الله ﷺ بين أظهرنا وعليه ينزل القرآن وهو يعرف تأويله وما عمل به من شيء عملنا به.", "takhrij": "أخرجه مسلم في الحج: 1218، وأبو داود في المناسك: 1905، وابن ماجه: 3074، وأحمد: 3/320."}, {"num": 67, "text": "من حديث جابر رضي الله عنه أن رسول الله ﷺ قال في حجة الوداع على الجمرة: «لتأخذوا عني مناسككم، فإني لا أدري لعلّي لا أحجّ بعد حجّتي هذه».", "takhrij": "أخرجه مسلم في الحج: 1297، وأبو داود في المناسك: 1970، والنسائي: 5/270، وأحمد: 3/318."}, {"num": 68, "text": "من حديث ابن عباس رضي الله عنهما أن رسول الله ﷺ خطب في حجة الوداع فقال: «يا أيها الناس، أيّ يوم هذا؟» قالوا: يوم حرام. قال: «فأيّ بلد هذا؟» قالوا: بلد حرام. قال: «فأيّ شهر هذا؟» قالوا: شهر حرام. قال: «فإن دماءكم وأموالكم وأعراضكم حرام عليكم كحرمة يومكم هذا في بلدكم هذا في شهركم هذا». فأعادها مرارًا ثم رفع رأسه فقال: «اللهم هل بلّغت؟ اللهم هل بلّغت؟» قال ابن عباس: فوالذي نفسي بيده إنها لوصيّته إلى أمّته: «فليُبلّغ الشاهد الغائب، لا ترجعوا بعدي كفّارًا يضرب بعضكم رقاب بعض».", "takhrij": "أخرجه البخاري في العلم: 67، وفي الحج: 1741، ومسلم في القسامة: 1679، وأحمد: 1/230."}, {"num": 69, "text": "من حديث أبي شريح رضي الله عنه قال: سمعت رسول الله ﷺ يقول في حجة الوداع: «ألا إن كل دم ومأثُرة وضعهما الله تحت قدميَّ هاتين غير سدانة البيت وسقاية الحاج، ألا وإن العمد قِوَدٌ، وشبه العمد ما قُتل بالعصا والحجر، فيه مائة بعير منها أربعون في بطونها أولادها».", "takhrij": "أخرجه أبو داود في الديات: 4538، والنسائي: 8/41، وابن ماجه: 2627، وأحمد: 6/385. وقال ابن حجر: إسناده حسن."}, {"num": 70, "heading": "الفصل الثاني: شمائله ﷺ وخُلُقه", "text": "من حديث علي رضي الله عنه في وصف رسول الله ﷺ قال: كان رسول الله ﷺ ليس بالطويل الممغَّط ولا بالقصير المُتردِّد، وكان ربعةً من القوم، ولم يكن بالجعد القطط ولا بالسَّبط، كان جعدًا رجلًا، ولم يكن بالمُطهَّم ولا بالمُكلثَم، وكان في وجهه تدوير، أبيض مُشرَب، أدعج العينين أهدب الأشفار، جليل المشاش والكتد، أجرد ذو مسرُبة، شثن الكفّين والقدمين، إذا مشى تقلّع كأنما ينحطّ من صبَب، وإذا التفت التفت معًا، بين كتفيه خاتم النبوة وهو خاتم النبيين.", "takhrij": "أخرجه الترمذي في الشمائل: 7 وقال: حسن صحيح، وأحمد: 1/96، 116، والدارمي: 54، وابن سعد: 1/411."}, {"num": 71, "text": "من حديث أنس بن مالك رضي الله عنه قال: كان رسول الله ﷺ أحسن الناس، وكان أجود الناس، وكان أشجع الناس. ولقد فزع أهل المدينة ذات ليلة فانطلق ناس قِبَل الصوت فتلقّاهم رسول الله ﷺ راجعًا قد سبقهم إلى الصوت وهو على فرس لأبي طلحة عُري في عنقه السيف وهو يقول: «لم تُراعوا، لم تُراعوا». قال: ووجدناه بحرًا -يعني الفرس-.", "takhrij": "أخرجه البخاري في الجهاد: 2908، ومسلم في الفضائل: 2307، والترمذي: 1687، وأحمد: 3/103."}, {"num": 72, "text": "من حديث أنس رضي الله عنه قال: كان النبيّ ﷺ أحسن الناس خُلُقًا. فأرسل معي أُمّي إليه يومًا وقالت: انطلق إلى رسول الله ﷺ فاخدمه. فكنت أخدمه حين قدم المدينة، وخدمته عشر سنين فما قال لي قطّ: أفٍّ. ولا قال لشيء فعلته: لِمَ فعلته؟ ولا لشيء لم أفعله: لِمَ لم تفعله؟", "takhrij": "أخرجه مسلم في الفضائل: 2309، وأحمد: 3/204، والترمذي: 2015 وقال: حسن صحيح."}, {"num": 73, "text": "من حديث سعد بن هشام قال: سألت عائشة رضي الله عنها عن خُلُق رسول الله ﷺ فقالت: أما تقرأ القرآن؟ قلت: بلى. قالت: فإن خُلُق نبيّ الله ﷺ كان القرآن.", "takhrij": "أخرجه مسلم في صلاة المسافرين: 746، وأحمد: 6/54، 91، 163، 188، 216، وأبو داود في الصلاة: 1342."}, {"num": 74, "heading": "الفصل الثالث: رحمته ﷺ بأمّته", "text": "من حديث أبي هريرة رضي الله عنه قال: قيل يا رسول الله ادعُ على المشركين. فقال: «إني لم أُبعث لعّانًا، وإنما بُعثت رحمةً».", "takhrij": "أخرجه مسلم في البرّ: 2599، وأحمد: 2/446، والبيهقي في الشعب: 1352."}, {"num": 75, "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «إنما أنا رحمة مُهداة».", "takhrij": "أخرجه الحاكم في المستدرك: 1/35 وصحّحه، ووافقه الذهبي، وأحمد: 2/347. وقال الألباني: صحيح."}, {"num": 76, "text": "من حديث عائشة رضي الله عنها قالت: ما ضرب رسول الله ﷺ شيئًا قطّ بيده، ولا امرأةً ولا خادمًا، إلا أن يُجاهد في سبيل الله. وما نِيل منه شيء قطّ فينتقم من صاحبه إلا أن تُنتهك محارم الله فينتقم لله عزّ وجلّ.", "takhrij": "أخرجه مسلم في الفضائل: 2328، وأبو داود في الأدب: 4786، وابن ماجه: 1984، وأحمد: 6/228."}, {"num": 77, "heading": "الفصل الرابع: زهده ﷺ وتواضعه", "text": "من حديث عمر بن الخطاب رضي الله عنه قال: دخلت على رسول الله ﷺ وهو مضطجع على حصير، فجلست فأدنى عليه إزاره وليس عليه غيره، وإذا الحصير قد أثّر في جنبه، فنظرت ببصري في خزانة رسول الله ﷺ فإذا أنا بقبضة من شعير نحو الصاع، ومثلها قرظًا في ناحية الغُرفة وإذا أُفق مُعلَّق، فابتدرت عيناي، فقال: «ما يُبكيك يا ابن الخطاب؟» فقلت: يا نبيّ الله وما لي لا أبكي وهذا الحصير قد أثّر في جنبك وهذه خزانتك لا أرى فيها إلا ما أرى؟ وذاك كسرى وقيصر في الفواكه والأنهار. فقال: «يا ابن الخطاب أما ترضى أن تكون لنا الآخرة ولهم الدنيا؟».", "takhrij": "أخرجه البخاري في النكاح: 5191، ومسلم في الطلاق: 1479، وأحمد: 1/14."}, {"num": 78, "text": "من حديث أبي هريرة رضي الله عنه قال: ما شبع آل محمد ﷺ من طعام ثلاثة أيام متوالية حتى لقي الله.", "takhrij": "أخرجه البخاري في الأطعمة: 5374، ومسلم في الزهد: 2976، وأحمد: 2/307، والترمذي: 2360."}, {"num": 79, "heading": "الفصل الخامس: جوده ﷺ وكرمه", "text": "من حديث ابن عباس رضي الله عنهما قال: كان رسول الله ﷺ أجود الناس وكان أجود ما يكون في رمضان حين يلقاه جبريل، وكان جبريل يلقاه في كل ليلة من رمضان فيُدارسه القرآن، فلَرسول الله ﷺ حين يلقاه جبريل أجود بالخير من الريح المُرسَلة.", "takhrij": "أخرجه البخاري في بدء الوحي: 6، ومسلم في الفضائل: 2308، والترمذي: 3598، وأحمد: 1/231."}, {"num": 80, "text": "من حديث جابر رضي الله عنه قال: ما سُئل رسول الله ﷺ شيئًا قطّ فقال: لا.", "takhrij": "أخرجه البخاري في الأدب: 6034، ومسلم في الفضائل: 2311، والترمذي: 2016 وقال: حسن صحيح."}, {"num": 81, "heading": "الفصل السادس: عدله ﷺ ومساواته", "text": "من حديث أبي هريرة رضي الله عنه أن قريشًا جاءوا إلى رسول الله ﷺ يكلّمونه في المخزومية التي سرقت، فقالوا: من يُكلّمه في هذا إلا أسامة حِبُّ رسول الله ﷺ؟ فقال رسول الله ﷺ: «أتشفع في حدٍّ من حدود الله؟!» ثم قام فاختطب فقال: «أيها الناس إنما أهلك الذين من قبلكم أنهم كانوا إذا سرق فيهم الشريف تركوه، وإذا سرق فيهم الضعيف أقاموا عليه الحدّ. وايم الله، لو أن فاطمة بنت محمد سرقت لقطعت يدها».", "takhrij": "أخرجه البخاري في أحاديث الأنبياء: 3475، وفي الحدود: 6788، ومسلم في الحدود: 1688، وأحمد: 2/247."}, {"num": 82, "heading": "الفصل السابع: عبادته ﷺ وقيام الليل", "text": "من حديث المغيرة بن شعبة رضي الله عنه قال: قام النبي ﷺ حتى تورّمت قدماه، فقيل له: غفر الله لك ما تقدّم من ذنبك وما تأخّر. قال: «أفلا أكون عبدًا شكورًا».", "takhrij": "أخرجه البخاري في التهجد: 1130، ومسلم في المنافقين: 2819، والترمذي: 412 وقال: حسن صحيح."}, {"num": 83, "text": "من حديث عائشة رضي الله عنها قالت: كان النبيّ ﷺ إذا قام من الليل يُصلّي افتتح صلاته: «اللهم ربَّ جبريل وميكائيل وإسرافيل، فاطر السماوات والأرض، عالم الغيب والشهادة، أنت تحكم بين عبادك فيما كانوا فيه يختلفون. اهدني لما اختُلف فيه من الحقّ بإذنك، إنك تهدي من تشاء إلى صراط مستقيم».", "takhrij": "أخرجه مسلم في صلاة المسافرين: 770، وأبو داود في الصلاة: 767، والترمذي: 3420، وأحمد: 6/156."}, {"num": 84, "heading": "الفصل الثامن: صدقه ﷺ وأمانته", "text": "من حديث أبي سعيد الخدري رضي الله عنه قال: بينا رسول الله ﷺ يُقسِّم قسمًا إذ جاءه ذو الخُويصرة التميمي فقال: يا رسول الله اعدل. فقال: «ويلك! ومن يعدل إذا لم أعدل؟ قد خبت وخسرت إن لم أكن أعدل». فقال عمر: ائذن لي فأضرب عنقه. قال: «دعه فإن له أصحابًا يحقر أحدكم صلاته مع صلاتهم وصيامه مع صيامهم، يمرقون من الإسلام كما يمرق السهم من الرميّة».", "takhrij": "أخرجه البخاري في المناقب: 3610، ومسلم في الزكاة: 1064، وأحمد: 3/4."}, {"num": 85, "heading": "الفصل التاسع: رفقه ﷺ بالضعفاء والمساكين", "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «مَن نفّس عن مؤمن كربةً من كرب الدنيا نفّس الله عنه كربةً من كرب يوم القيامة، ومن يسَّر على مُعسِر يسَّر الله عليه في الدنيا والآخرة، ومن ستر مسلمًا ستره الله في الدنيا والآخرة، والله في عون العبد ما كان العبد في عون أخيه».", "takhrij": "أخرجه مسلم في الذكر: 2699، وأبو داود: 4946، والترمذي: 1425 وقال: حسن صحيح."}, {"num": 86, "text": "من حديث أبي هريرة رضي الله عنه أن رجلًا قال: يا رسول الله إنّ لي جارًا يؤذيني. فقال: «انطلق فأخرج متاعك وضعه على الطريق». فأخرج متاعه ووضعه على الطريق فكلّ من مرّ به قال: ما لك؟ قال: جاري يؤذيني. فيقولون: اللهم العنه، اللهم أخزه. فبلغ ذلك صاحبه فأتاه فقال: ارجع إلى منزلك فوالله لا أُؤذيك.", "takhrij": "أخرجه أبو داود في الأدب: 5153، والحاكم: 4/166 وصحّحه. وقال الألباني: صحيح."}, {"num": 87, "heading": "الفصل العاشر: حلمه ﷺ وعفوه", "text": "من حديث أنس رضي الله عنه قال: جاء أعرابيٌّ إلى رسول الله ﷺ فجبذ رداءه جبذةً شديدةً وكان رداؤه خشنًا حتى أثّر في عنقه أثرًا فقال: يا محمد مُر لي من مال الله الذي عندك. فالتفت إليه فضحك ثم أمر له بعطاء.", "takhrij": "أخرجه البخاري في الخمس: 3149، ومسلم في الزكاة: 1057، والنسائي: 5/100."}, {"num": 88, "heading": "الفصل الحادي عشر: صبره ﷺ على أذى المنافقين", "text": "من حديث أنس رضي الله عنه أن أناسًا من الأنصار قالوا حين أفاء الله على رسوله ﷺ ما أفاء من أموال هوازن، فطفق رسول الله ﷺ يُعطي رجالًا من قريش مائة من الإبل، فقالوا: يغفر الله لرسول الله ﷺ يُعطي قريشًا ويتركنا وسيوفنا تقطر من دمائهم. فبلغ رسولَ الله ﷺ قولُهم فأرسل إلى الأنصار فجمعهم في قُبّة أدم ثم قال لهم: «ما الذي بلغني عنكم؟» فقالوا: ما قلنا إلا ما علمنا. فقال ﷺ: «ألا ترضون أن يذهب الناس بالشاة والبعير وترجعون برسول الله ﷺ إلى بيوتكم؟ والله لما تنقلبون به أحبّ إليّ مما ينقلبون به».", "takhrij": "أخرجه البخاري في المغازي: 4334، ومسلم في الزكاة: 1059، وأحمد: 3/183."}, {"num": 89, "heading": "الفصل الثاني عشر: علمه ﷺ وحكمته", "text": "من حديث معاوية رضي الله عنه سمعت رسول الله ﷺ يقول: «مَن يُرد الله به خيرًا يُفقِّهه في الدين، وإنما أنا قاسمٌ والله يُعطي، ولن يزال هذا الأمر قائمًا في أمّة محمد ولا يضرّهم مَن خالفهم حتى يأتي أمر الله».", "takhrij": "أخرجه البخاري في العلم: 71، ومسلم في الزكاة: 1037، وأحمد: 4/92."}, {"num": 90, "heading": "الفصل الثالث عشر: شجاعته ﷺ ومضاؤه في الحق", "text": "من حديث أنس رضي الله عنه قال: كان رسول الله ﷺ أحسن الناس وأجود الناس وأشجع الناس. ولقد فزع أهل المدينة ذات ليلة، فخرجوا نحو الصوت، فاستقبلهم رسول الله ﷺ راجعًا وقد سبقهم إلى الصوت على فرس لأبي طلحة عُري وفي عنقه السيف، وهو يقول: «لن تُراعوا، لن تُراعوا».", "takhrij": "أخرجه البخاري في الجهاد: 2908، ومسلم في الفضائل: 2307."}, {"num": 91, "heading": "الفصل الرابع عشر: تواضعه ﷺ مع أصحابه", "text": "من حديث أنس رضي الله عنه قال: كانت الأمَة من إماء أهل المدينة لتأخذ بيد رسول الله ﷺ فتنطلق به حيث شاءت.", "takhrij": "أخرجه البخاري في الأدب: 6072، وأحمد: 3/116، وابن ماجه: 4177."}, {"num": 92, "heading": "الفصل الخامس عشر: إجابة دعوة الفقير", "text": "من حديث أبي هريرة رضي الله عنه أن رجلًا فقيرًا دعا النبيّ ﷺ فأجابه وحده، وأن رجلًا غنيًّا دعاه فأجابه وقد كان لحمٌ فأكل. وكان ﷺ يُجيب دعوة المملوك كما يُجيب دعوة الحرّ.", "takhrij": "أخرجه أحمد: 2/343، والطبراني في الأوسط: 5/261. وقال الهيثمي: رجاله رجال الصحيح."}]},
+  6: {"id": 6, "title": "الباب السادس: مرض الرسول ﷺ ووفاته", "hadiths": [{"num": 84, "heading": "الفصل الأول: مرضه ﷺ الأخير", "text": "من حديث عائشة رضي الله عنها قالت: أوّل ما ابتُدئ برسول الله ﷺ من وجعه في بيت ميمونة، فاستأذن أزواجه أن يُمرَّض في بيتي فأذنّ له. فخرج رسول الله ﷺ بين رجلين تخطّ رجلاه في الأرض، بين عباس ورجل آخر. قال عبيد الله: فأخبرت ابن عباس فقال: أتدري من الرجل الآخر الذي لم تُسمِّ عائشة؟ قلت: لا. قال: هو علي رضي الله عنه.", "takhrij": "أخرجه البخاري في المرضى: 5714، وفي المغازي: 4442، ومسلم في الجهاد: 418، وأحمد: 6/228."}, {"num": 85, "text": "من حديث أنس رضي الله عنه قال: كان رسول الله ﷺ في مرضه الذي توفّي فيه يتغشّاه الكرب الشديد. فلمّا خُفِّف عنه قالت فاطمة: واكرب أبتاه. فقال: «لا كرب على أبيك بعد اليوم». فلمّا مات قالت: يا أبتاه أجاب ربًّا دعاه، يا أبتاه جنة الفردوس مأواه، يا أبتاه إلى جبريل ننعاه.", "takhrij": "أخرجه البخاري في المغازي: 4462، والنسائي: 4/14-15، وأحمد: 3/199."}, {"num": 86, "text": "من حديث عائشة رضي الله عنها قالت: رأيت رسول الله ﷺ وهو بالموت وعنده قدح فيه ماء، فجعل يُدخل يده في القدح ثم يمسح وجهه بالماء ثم يقول: «اللهم أعنّي على سكرات الموت».", "takhrij": "أخرجه الترمذي في الجنائز: 978 وقال: حسن غريب، وأحمد: 6/64، وابن ماجه: 1623. وقال الحاكم: صحيح الإسناد."}, {"num": 87, "heading": "الفصل الثاني: وصاياه ﷺ الأخيرة", "text": "من حديث أبي سعيد الخدري رضي الله عنه قال: خطبنا رسول الله ﷺ خطبةً بعد العصر حتى غربت الشمس فذكر ما هو كائن إلى يوم القيامة فحمد الله وأثنى عليه ثم قال: «أمّا بعد فإن الدنيا خضرة حلوة وإن الله مستخلفكم فيها فناظر كيف تعملون فاتّقوا الدنيا واتّقوا النساء. وإني لا أخاف عليكم الفقر ولكني أخاف عليكم التكاثر».", "takhrij": "أخرجه مسلم في الذكر: 2742، وابن ماجه: 3998، وأحمد: 3/25."}, {"num": 88, "text": "من حديث أنس رضي الله عنه أن رسول الله ﷺ قال في مرضه الذي توفّي فيه: «الصلاة الصلاة وما ملكت أيمانكم»، فجعل يُردِّدها وهو في النزع.", "takhrij": "أخرجه أبو داود في الأدب: 5156، وابن ماجه في الوصايا: 2697، وأحمد: 3/117. وقال الشيخ الألباني: صحيح."}, {"num": 89, "text": "من حديث عائشة رضي الله عنها قالت: كان النبيّ ﷺ في مرضه يقول: «يا عائشة ما أزال أجد ألم الطعام الذي أكلت بخيبر، فهذا أوان وجدت انقطاع أبهري من ذلك السُّم».", "takhrij": "أخرجه البخاري في المغازي: 4428، وأبو داود في الديات: 4512، وأحمد: 6/239."}, {"num": 90, "heading": "الفصل الثالث: أبو بكر يؤمّ الناس", "text": "من حديث عائشة رضي الله عنها قالت: لمّا ثقل رسول الله ﷺ جاء بلال يُؤذنه بالصلاة، فقال: «مُروا أبا بكر فليُصلّ بالناس». قلت: يا رسول الله إن أبا بكر رجل أسيف، وإنه متى يقم مقامك لا يُسمع الناس من البكاء، فلو أمرت عمر. قال: «مُروا أبا بكر فليُصلّ بالناس». فقالت عائشة لحفصة: قولي له إن أبا بكر رجل أسيف وإنه متى يقم مقامك لا يُسمع الناس من البكاء فلو أمرت عمر فليُصلِّ بالناس. ففعلت حفصة. فقال رسول الله ﷺ: «إنكنّ لأنتنّ صواحب يوسف، مُروا أبا بكر فليُصلِّ بالناس». فأمروا أبا بكر.", "takhrij": "أخرجه البخاري في الأذان: 664، ومسلم في الصلاة: 418، وأحمد: 6/244."}, {"num": 91, "text": "من حديث عبيد الله بن عبد الله عن عائشة وابن عباس رضي الله عنهم قالا: لمّا نُزل برسول الله ﷺ وطفق يطرح خميصة له على وجهه فإذا اغتمّ بها كشفها فقال وهو كذلك: «لعنة الله على اليهود والنصارى اتّخذوا قبور أنبيائهم مساجد». يُحذِّر ما صنعوا.", "takhrij": "أخرجه البخاري في الجنائز: 1330، ومسلم في المساجد: 531، وأحمد: 6/34."}, {"num": 92, "heading": "الفصل الرابع: وفاته ﷺ", "text": "من حديث عائشة رضي الله عنها قالت: توفّي النبيّ ﷺ في بيتي ويوم دوري وبين سحري ونحري، وكان الله قبض روحه وإن رأسه لبين خَدِّي ونحري، وخُلِط ريقه بريقي. قالت: دخل عليه أخي عبد الرحمن بن أبي بكر ومعه سواك رطب فنظر إليه رسول الله ﷺ فأخذته فمضغته وليّنته ثم مرّرته على أسنانه، ثم استسلم فما لبث أن قُبض ووقعت يده.", "takhrij": "أخرجه البخاري في المغازي: 4449، وفي الوصايا: 2731، وأحمد: 6/97."}, {"num": 93, "text": "من حديث أنس رضي الله عنه قال: إن المسلمين بينما هم في صلاة الفجر من يوم الاثنين وأبو بكر يُصلّي بهم إذ فتح رسول الله ﷺ باب الحجرة، فنظر إليهم وهم في صفوف الصلاة ثم تبسَّم يضحك، فنكص أبو بكر على عقبيه ليصل الصفّ وظنّ أن رسول الله ﷺ يُريد أن يخرج، وهمَّ المسلمون أن يُفتتنوا في صلاتهم فرحًا برسول الله ﷺ. فأشار إليهم بيده أن أتمّوا صلاتكم. ثم دخل الحجرة وأرخى الستر، وتُوفِّي آخر ذلك اليوم.", "takhrij": "أخرجه البخاري في الأذان: 680، ومسلم في الصلاة: 419، وأحمد: 3/270."}, {"num": 94, "text": "من حديث عائشة رضي الله عنها قالت: كان رسول الله ﷺ يقول في مرضه الذي مات فيه: «يا عائشة إني لأجد ألم الطعام الذي أكلته بخيبر» ثم كان آخر ما تكلّم به: «اللهم الرفيق الأعلى».", "takhrij": "أخرجه البخاري في المغازي: 4435، ومسلم في الفضائل: 2444، وأحمد: 6/148."}, {"num": 95, "heading": "الفصل الخامس: ردّ فعل الصحابة على وفاته ﷺ", "text": "من حديث عبد الله بن عباس رضي الله عنهما قال: خطب أبو بكر رضي الله عنه فحمد الله وأثنى عليه ثم قال: أيّها الناس من كان منكم يعبد محمدًا فإن محمدًا قد مات، ومن كان منكم يعبد الله فإن الله حيٌّ لا يموت، وقال: ﴿وما محمد إلا رسول قد خلت من قبله الرسل أفإن مات أو قُتل انقلبتم على أعقابكم﴾. قال: فنشج الناس يبكون. قال: وأقبل عمر حتى جلس، فلمّا سمعها عمر خرّت رُكبتاه فخرّ إلى الأرض، فعرف أن أبا بكر صادق.", "takhrij": "أخرجه البخاري في الجنائز: 1241، وفي المغازي: 4453، وأحمد: 1/7."}, {"num": 96, "heading": "الفصل السادس: تغسيله ودفنه ﷺ", "text": "من حديث عائشة رضي الله عنها قالت: لمّا أراد أصحاب رسول الله ﷺ غُسله قالوا: والله ما ندري أنُجرِّد رسول الله ﷺ من ثيابه كما نُجرِّد موتانا أم نُغسِّله وعليه ثيابه؟ فلمّا اختلفوا ألقى الله عليهم النوم حتى ما منهم رجل إلا وذقنه في صدره، ثم كلّمهم مُكلِّم من ناحية البيت لا يدرون من هو: أن اغسلوا النبيّ ﷺ وعليه ثيابه. فقاموا إلى رسول الله ﷺ فغسّلوه وعليه قميصه يصبّون الماء فوق القميص ويُدلِّكونه بالقميص دون أيديهم.", "takhrij": "أخرجه أبو داود في الجنائز: 3141، وأحمد: 6/267، والبيهقي: 3/386. وقال ابن عبد البر: حديث صحيح."}, {"num": 97, "text": "من حديث عائشة رضي الله عنها قالت: سمعت رسول الله ﷺ يقول قبل أن يموت وهو مسنود في صدري يقول: «اللهم اغفر لي وارحمني وألحقني بالرفيق الأعلى».", "takhrij": "أخرجه البخاري في المغازي: 4440، ومسلم في الذكر: 2444، وأحمد: 6/55."}, {"num": 98, "text": "من حديث أنس رضي الله عنه قال: لمّا أُلحد رسول الله ﷺ وطُمَّ عليه القبر وانصرف الناس، قال رجل من الأنصار يُخاطب أبا بكر وعمر: ما كنّا نرى أن قلوبنا تتماسك بعد فراق رسول الله ﷺ. فبكى القوم وعرفوا أنه لا نبيّ بعده، وأن ما قضى الله من أمره هو الحق المبين.", "takhrij": "من حديث جمع من الصحابة مجموع في الطبقات: 2/291-296، والمستدرك: 3/58-59."}, {"num": 99, "heading": "الفصل السابع: ميراثه ﷺ", "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «لا نُورَث ما تركنا صدقة».", "takhrij": "أخرجه البخاري في فرض الخمس: 3094، ومسلم في الجهاد: 1759، وأحمد: 2/463."}, {"num": 100, "text": "من حديث عمرو بن الحارث رضي الله عنه قال: ما ترك رسول الله ﷺ عند موته درهمًا ولا دينارًا ولا عبدًا ولا أمةً ولا شيئًا إلا بغلته البيضاء وسلاحه وأرضًا جعلها صدقةً.", "takhrij": "أخرجه البخاري في الخمس: 3096، وفي الوصايا: 2739، وأحمد: 4/227، وأبو داود: 2860."}, {"num": 101, "heading": "الفصل الثامن: حزن الصحابة على وفاته ﷺ", "text": "من حديث أبي هريرة رضي الله عنه قال: لمّا توفّي رسول الله ﷺ وكفر من كفر من العرب قال عمر: كيف تقاتل الناس وقد قال رسول الله ﷺ: أُمرت أن أقاتل الناس حتى يقولوا لا إله إلا الله. فقال أبو بكر: والله لأقاتلنّ من فرّق بين الصلاة والزكاة، فإن الزكاة حقُّ المال. قال عمر: فوالله ما هو إلا أن رأيت الله قد شرح صدر أبي بكر للقتال فعرفت أنه الحق.", "takhrij": "أخرجه البخاري في الزكاة: 1400، ومسلم في الإيمان: 20، وأحمد: 1/11."}, {"num": 102, "text": "من حديث عائشة رضي الله عنها قالت: لمّا قُبض رسول الله ﷺ اختلفوا في دفنه فقال أبو بكر: سمعت رسول الله ﷺ يقول: «ما قبض الله نبيًّا إلا في الموضع الذي يُحبّ أن يُدفن فيه». فادفنوه في موضع فراشه.", "takhrij": "أخرجه الترمذي في الجنائز: 1018 وقال: غريب، وأحمد: 1/7، وابن ماجه: 1628. وقال الحاكم: صحيح الإسناد."}, {"num": 103, "heading": "الفصل التاسع: صلاة الصحابة عليه ﷺ", "text": "من حديث ابن عباس رضي الله عنهما قال: صلّى رسول الله ﷺ فأُدخل قبره، فجاء الناس زُمرًا زُمرًا يُصلّون عليه وينصرفون. كانوا يدخلون من باب ويخرجون من باب آخر صلاةً بعد صلاة، حتى تعبوا. فكان أوّل من صلّى عليه الرجال ثم النساء ثم الصبيان.", "takhrij": "أخرجه ابن ماجه في الجنائز: 1631، والبيهقي: 4/29، وأبو نعيم في الدلائل: 7/175."}, {"num": 104, "heading": "الفصل العاشر: خلافة أبي بكر الصدّيق", "text": "من حديث عائشة رضي الله عنها قالت: قال رسول الله ﷺ في مرضه: «ادعوا لي أبا بكر أباك وأخاك حتى أكتب كتابًا، فإني أخاف أن يتمنّى متمنٍّ ويقول قائل: أنا أولى، ويأبى الله والمؤمنون إلا أبا بكر».", "takhrij": "أخرجه البخاري في الأحكام: 7217، ومسلم في فضائل الصحابة: 2387، وأحمد: 6/144."}, {"num": 105, "text": "من حديث أبي هريرة رضي الله عنه قال: كان رسول الله ﷺ يقول: «إن من عبادي من لو أقسم على الله لأبرّه». وقال لأبي بكر رضي الله عنه: «مَن أكثر رجلًا في ولده؟» قال: الله ورسوله أعلم. قال: «إبراهيم». ثم ضحك رسول الله ﷺ.", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3673، ومسلم في فضائل الصحابة: 2383."}, {"num": 106, "heading": "الفصل الحادي عشر: بشارة الصحابة بالجنة", "text": "من حديث سعيد بن زيد رضي الله عنه أن رسول الله ﷺ قال: «عشرة في الجنة: النبيُّ في الجنة، وأبو بكر في الجنة، وعمر في الجنة، وعثمان في الجنة، وعليٌّ في الجنة، وطلحة في الجنة، والزبير بن العوّام في الجنة، وعبد الرحمن بن عوف في الجنة، وسعد بن أبي وقاص في الجنة، وسعيد بن زيد في الجنة».", "takhrij": "أخرجه أبو داود في السنة: 4649، والترمذي: 3748 وقال: حسن صحيح، وابن ماجه: 133، وأحمد: 1/187."}, {"num": 107, "heading": "الفصل الثاني عشر: ذكر فضل الصحابة رضي الله عنهم", "text": "من حديث أبي سعيد الخدري رضي الله عنه قال: قال رسول الله ﷺ: «لا تسبُّوا أصحابي، فلو أن أحدكم أنفق مثل أُحد ذهبًا ما بلغ مُدَّ أحدهم ولا نصيفه».", "takhrij": "أخرجه البخاري في المناقب: 3673، ومسلم في فضائل الصحابة: 2541، وأحمد: 3/11."}, {"num": 108, "text": "من حديث عمران بن حصين رضي الله عنه قال: قال رسول الله ﷺ: «خير أمّتي قرني ثم الذين يلونهم ثم الذين يلونهم». قال عمران: فلا أدري أذكر بعد قرنه قرنين أو ثلاثةً. «ثم إن بعدكم قومًا يشهدون ولا يُستشهدون، ويخونون ولا يُؤتمنون، وينذرون ولا يُوفون، ويظهر فيهم السِّمَن».", "takhrij": "أخرجه البخاري في الشهادات: 2651، ومسلم في فضائل الصحابة: 2535، وأحمد: 4/427."}, {"num": 109, "heading": "خاتمة: حبّه ﷺ لأمّته", "text": "من حديث أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «لكلّ نبيٍّ دعوةٌ مستجابة فتعجَّل كل نبيٍّ دعوته، وإني اختبأت دعوتي شفاعةً لأمّتي يوم القيامة، فهي نائلةٌ إن شاء الله من مات من أمّتي لا يُشرك بالله شيئًا».", "takhrij": "أخرجه البخاري في الدعوات: 6304، ومسلم في الإيمان: 199، وأحمد: 2/481."}, {"num": 110, "text": "من حديث عبد الله بن عمرو رضي الله عنهما أن النبيّ ﷺ تلا قول الله عزّ وجلّ في إبراهيم ﴿ربِّ إنهنّ أضللن كثيرًا من الناس فمَن تبعني فإنه منّي﴾ وقال عيسى ﴿إن تُعذِّبهم فإنهم عبادك وإن تغفر لهم فإنك أنت العزيز الحكيم﴾. فرفع يده وقال: «اللهم أمّتي أمّتي» وبكى. فقال الله عزّ وجلّ: يا جبريل اذهب إلى محمد فقل له: إنّا سنُرضيك في أمّتك ولا نسوؤك.", "takhrij": "أخرجه مسلم في الإيمان: 202، وأحمد: 2/165، والنسائي في الكبرى: 11239."}]},
+  7: {"id": 7, "title": "الباب السابع: معجزات النبي ﷺ", "hadiths": [{"num": 1, "heading": "الفصل الأول: انشقاق القمر", "text": "من حديث عبد الله بن مسعود رضي الله عنه قال: انشقَّ القمر على عهد رسول الله ﷺ فرقتين فقال رسول الله ﷺ: «اشهدوا».", "takhrij": "أخرجه البخاري في المناقب: 3636، ومسلم في صفات المنافقين: 2800، وأحمد: 1/377، والترمذي: 3286."}, {"num": 2, "text": "من حديث أنس بن مالك رضي الله عنه أن أهل مكة سألوا رسول الله ﷺ أن يُريهم آيةً فأراهم انشقاق القمر فرقتين حتى رأوا حراءً بينهما.", "takhrij": "أخرجه البخاري في المناقب: 3637، ومسلم في صفات المنافقين: 2802، وأحمد: 3/113."}, {"num": 3, "heading": "الفصل الثاني: نبع الماء من بين أصابعه ﷺ", "text": "من حديث أنس رضي الله عنه قال: رأيت رسول الله ﷺ وحانت صلاة العصر فالتُمس الوضوء فلم يجدوه، فأُتي رسول الله ﷺ بوضوء فوضع رسول الله ﷺ في ذلك الإناء يده وأمر الناس أن يتوضأوا منه. قال: فرأيت الماء ينبع من تحت أصابعه فتوضأ الناس حتى توضأوا من عند آخرهم. قال ثابت: قلت لأنس كم كنتم؟ قال: ثلاثمائة أو يزيدون.", "takhrij": "أخرجه البخاري في الوضوء: 169، ومسلم في الفضائل: 2279، وأحمد: 3/132."}, {"num": 4, "text": "من حديث جابر رضي الله عنه قال: عطش الناس يوم الحديبية ورسول الله ﷺ بين يديه رِكوةٌ فتوضّأ منها، ثم أقبل الناس نحوه فقال: «ما لكم؟» قالوا: يا رسول الله ليس عندنا ماء نتوضأ به ولا نشرب إلا ما في رِكوتك. قال: فوضع النبي ﷺ يده في الرِّكوة فجعل الماء يثور بين أصابعه كالعيون فشربنا وتوضأنا. قيل: كم كنتم؟ قال: لو كنّا مائة ألف لكفانا، كنّا خمس عشرة مائة.", "takhrij": "أخرجه البخاري في المناقب: 3576، ومسلم في الفضائل: 1856، وأحمد: 3/329."}, {"num": 5, "heading": "الفصل الثالث: تكثير الطعام", "text": "من حديث أبي طلحة رضي الله عنه قال: شكونا إلى رسول الله ﷺ الجوع ورفعنا عن بطوننا عن حجر حجر، فرفع رسول الله ﷺ عن بطنه عن حجرين. فقال أبو طلحة: يا رسول الله ائذن لي. فانطلق فانطلقت معه إلى منزله فقال لامرأته: هل عندك شيء؟ قالت: عندي خبيز وشيء من لحم. فقال: أتيت رسول الله ﷺ ثم أتيت بالطعام. فقال: «ادخل عشرة». فدخلوا فأكلوا حتى شبعوا وخرجوا. ثم قال: «ادخل عشرة». فأكلوا حتى شبعوا. قال: حتى أكل القوم كلهم وشبعوا والقوم سبعون أو ثمانون رجلًا.", "takhrij": "أخرجه البخاري في المناقب: 3578، ومسلم في الأشربة: 2040، وأحمد: 3/217."}, {"num": 6, "text": "من حديث سلمة بن الأكوع رضي الله عنه قال: لمّا كان غزوة خيبر قاتل أخي قتالًا شديدًا مع رسول الله ﷺ فارتدّ عليه سيفه فقتله. فقال أصحاب رسول الله ﷺ في ذلك وشكّوا فيه أن قُتل بسلاحه. قال سلمة: فقفل رسول الله ﷺ من خيبر فقلت: يا رسول الله ائذن لي أن أرجز بك. فأذن له رسول الله ﷺ فقال عمر بن الخطاب: اعلم ما تقول. فقلت: والله لولا الله ما اهتدينا / ولا تصدّقنا ولا صلّينا. فضحك رسول الله ﷺ.", "takhrij": "أخرجه البخاري في المغازي: 4196، ومسلم في الجهاد: 1802، وأحمد: 4/47."}, {"num": 7, "heading": "الفصل الرابع: تسبيح الطعام في يده ﷺ", "text": "من حديث عبد الله بن مسعود رضي الله عنه قال: كنّا نأكل مع النبيّ ﷺ الطعام ونحن نسمع تسبيح الطعام.", "takhrij": "أخرجه البخاري في المناقب: 3579، وأحمد: 1/460، والترمذي: 3633."}, {"num": 8, "heading": "الفصل الخامس: حنين الجذع إليه ﷺ", "text": "من حديث جابر بن عبد الله رضي الله عنهما قال: كان النبيّ ﷺ يقوم يوم الجمعة إلى شجرة أو نخلة، فقالت امرأة من الأنصار أو رجل: يا رسول الله ألا نجعل لك منبرًا؟ قال: «إن شئتم». فجعلوا له منبرًا، فلمّا كان يوم الجمعة دُفع إلى المنبر، فصاحت النخلة صياح الصبيّ ثم نزل النبيّ ﷺ فضمّها إليه تئنّ كأنين الصبيّ يُهدّأ.", "takhrij": "أخرجه البخاري في المناقب: 3584، وأحمد: 3/300، والترمذي: 505."}, {"num": 9, "heading": "الفصل السادس: إخباره ﷺ بالغيوب", "text": "من حديث عوف بن مالك رضي الله عنه قال: كنّا عند رسول الله ﷺ تسعةً أو ثمانيةً أو سبعةً فقال: «ألا تبايعون رسول الله ﷺ؟» وكنّا حديثي عهد ببيعة فقلنا: قد بايعناك يا رسول الله. قال: «ألا تبايعون رسول الله ﷺ؟» فبسطنا أيدينا وقلنا: قد بايعناك فعلام نبايعك؟ قال: «على أن تعبدوا الله ولا تشركوا به شيئًا، والصلوات الخمس، وتُطيعوا» وأسَرَّ كلمةً خفيّةً «ولا تسألوا الناس شيئًا». فلقد رأيت بعض أولئك النفر يسقط سوطه فما يسأل أحدًا يُناوله إيّاه.", "takhrij": "أخرجه مسلم في الزكاة: 1043، وأبو داود: 1642، وأحمد: 6/26."}, {"num": 10, "text": "من حديث حذيفة رضي الله عنه قال: قام فينا رسول الله ﷺ مقامًا ما ترك شيئًا يكون في مقامه ذلك إلى قيام الساعة إلا حدَّث به. حفظه من حفظه ونسيه من نسيه. قد علمه أصحابي هؤلاء وإنه ليكون منه الشيء قد نسيته فأراه فأذكره كما يذكر الرجل وجه الرجل إذا غاب عنه ثم إذا رآه عرفه.", "takhrij": "أخرجه البخاري في القدر: 6604، ومسلم في الفتن: 2891، وأحمد: 5/385."}, {"num": 11, "heading": "الفصل السابع: إخباره ﷺ بالفتوحات قبل وقوعها", "text": "من حديث أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «منعت العراق دِرهمها وقفيزها، ومنعت الشام مُدَّها ودينارها، ومنعت مصر إردَبَّها ودينارها. وعُدتم من حيث بدأتم». شهد على ذلك لحم أبي هريرة ودمه.", "takhrij": "أخرجه مسلم في الفتن: 2896، وأبو داود: 3035، وأحمد: 2/261."}, {"num": 12, "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «هل سمعتم بمدينة جانب منها في البرّ وجانب منها في البحر؟» قالوا: نعم يا رسول الله. قال: «لا تقوم الساعة حتى يغزوها سبعون ألفًا من بني إسحاق، فإذا جاءوها نزلوا فلم يُقاتلوا بسلاح ولم يرموا بسهم، قالوا: لا إله إلا الله والله أكبر فيسقط أحد جانبيها، ثم يقولوا الثانية لا إله إلا الله والله أكبر فيسقط جانبها الآخر».", "takhrij": "أخرجه مسلم في الفتن: 2920، وأحمد: 2/276."}, {"num": 13, "heading": "الفصل الثامن: شفاء المرضى بإذن الله", "text": "من حديث أبي قتادة رضي الله عنه في غزوة ذات القرد قال: أُصيب رجل من المسلمين في ساقه. فجاء رسول الله ﷺ حتى أتاه فتفل في موضع الجرح ثلاثًا فلم يُشكِ بعد ذلك.", "takhrij": "أخرجه البخاري في المغازي: 4194، وأحمد: 5/303، والطبراني في الكبير: 3/229."}, {"num": 14, "text": "من حديث سلمة بن الأكوع رضي الله عنه قال: كان علي بن أبي طالب رضي الله عنه تخلّف عن غزوة خيبر وكانت عيناه رمدتا فقال: أنا أتخلّف عن رسول الله ﷺ؟ فخرج فلحقه. فلمّا كان ليلة الفتح دعا النبيّ ﷺ عليًّا فتفل في عينيه فبرأ ودفع إليه الراية.", "takhrij": "أخرجه مسلم في الجهاد: 2407، وأحمد: 4/51، والترمذي: 3724."}, {"num": 15, "heading": "الفصل التاسع: كلام البهائم والجماد معه ﷺ", "text": "من حديث يعلى بن مرة رضي الله عنه قال: سافرنا مع رسول الله ﷺ فمررنا بجمل فلمّا رأى النبيَّ ﷺ رغا وذرفت عيناه، فأتاه النبيّ ﷺ فمسح ذِفراه فسكت. ثم قال: «من ربُّ هذا الجمل؟» فجاء فتًى من الأنصار فقال: هو لي يا رسول الله. فقال: «أفلا تتّقي الله في هذه البهيمة التي ملّكك الله إيّاها؟ فإنه شكا إليّ أنك تُجيعه وتُدئبه».", "takhrij": "أخرجه أبو داود في الجهاد: 2549، وأحمد: 4/171، والحاكم: 2/99 وصحّحه."}, {"num": 16, "text": "من حديث عبد الله بن جعفر رضي الله عنه قال: ردفت رسول الله ﷺ ذات يوم خلفه فأسَرَّ إليَّ حديثًا لا أُحدِّث به أحدًا. وكان أحبَّ ما استتر به رسول الله ﷺ لحاجته هَدَفٌ أو حائش نخل. قال: فدخل حائطًا لرجل من الأنصار فإذا جمل، فلمّا رأى النبيَّ ﷺ حنَّ وذرفت عيناه، فأتاه النبيّ ﷺ فمسح ذِفراه فسكت. فقال: «مَن ربُّ هذا الجمل لمَن هذا الجمل؟» فجاء فتًى من الأنصار فقال: لي. فقال: «ألا تتّقي الله في هذه البهيمة التي ملّكك الله إيّاها؟ إنه شكا إليَّ أنك تُجيعه وتُدئبه».", "takhrij": "أخرجه أبو داود في الجهاد: 2550، وأحمد: 1/204، والطحاوي في شرح المشكل: 1/386."}, {"num": 17, "heading": "الفصل العاشر: تأثير الشجر والحجر فيه ﷺ", "text": "من حديث جابر بن سمرة رضي الله عنه قال: قال رسول الله ﷺ: «إني لأعرف حجرًا بمكة كان يُسلِّم عليَّ قبل أن أُبعَث إني لأعرفه الآن».", "takhrij": "أخرجه مسلم في الفضائل: 2277، وأحمد: 5/89، والترمذي: 3624 وقال: حسن غريب."}, {"num": 18, "text": "من حديث ابن عباس رضي الله عنهما أن رجلًا جاء إلى النبيّ ﷺ فقال: إني رأيت الليلة في المنام ظلّةً تنطف السمن والعسل. فيتكفّف الناس بأيديهم فالمستكثر والمستقلّ وإذا سببٌ واصلٌ من السماء إلى الأرض فأراك أخذت به فعلوت، ثم أخذ به رجلٌ من بعدك فعلا، ثم أخذ به رجلٌ فعلا، ثم أخذ به رجلٌ فانقطع ثم وُصل فعلا. قال أبو بكر: يا رسول الله بأبي أنت والله لتدعنّي فلأعبرنّها. فقال النبيّ ﷺ: «اعبُر». قال: أمّا الظلّة فالإسلام...", "takhrij": "أخرجه البخاري في التعبير: 7046، ومسلم في الرؤيا: 2269، وأحمد: 1/271."}, {"num": 19, "heading": "الفصل الحادي عشر: إخباره ﷺ بمستقبل أصحابه", "text": "من حديث أبي ذر رضي الله عنه قال: قال لي النبيّ ﷺ: «كيف أنت إذا أصابك جوع يكسر ظهرك؟» قلت: الله ورسوله أعلم. قال: «تعفَّف». قال: ثم قال لي: «كيف أنت إذا أصابك موت يُميت الناس حتى يكون البيت بالوصيف؟ أي بالعبد». قلت: ما اختار الله لي ورسوله. قال: «تصبر». قال: «كيف أنت إذا رأيت دمًا يُهراق»؟ قلت: ما اختار الله لي ورسوله. قال: «الزَم بيتك». قلت: أفلا أشهره بسيفي؟ قال: «شاركتَ القوم إذًا».", "takhrij": "أخرجه أحمد: 5/149، وأبو داود: 4261، وابن ماجه: 3958. صحّحه الألباني."}, {"num": 20, "text": "من حديث أبي سعيد الخدري رضي الله عنه أن عليًّا رضي الله عنه بعث إلى النبيّ ﷺ بذُهيبة فقسّمها بين أربعة: الأقرع بن حابس الحنظلي ثم المجاشعي، وعيينة بن بدر الفزاري، وعلقمة بن علاثة العامري ثم من بني كلاب، وزيد الخيل الطائي. فقالت قريش: أيُعطي صناديد نجد ويَدَعنا؟ قال: «إني إنما أتألّفهم». فأقبل رجل غائر العينين ناتئ الجبين كثُّ اللحية مُشرف الوجنتين محلوق الرأس فقال: اتَّق الله يا محمد. فقال: «من يُطيع الله إن عصيته؟ أيأمنني على أهل الأرض ولا تأمنوني؟».", "takhrij": "أخرجه البخاري في المغازي: 4351، ومسلم في الزكاة: 1064، وأحمد: 3/4."}, {"num": 21, "heading": "الفصل الثاني عشر: الآيات الكونية تصديقًا له ﷺ", "text": "من حديث عبد الله بن مسعود رضي الله عنه في قصة الإسراء قال: جاء أبو جهل إلى النبيّ ﷺ فقال: هل رجعت من حيث تقول؟ قال: «نعم». فقال: ألا تحدّث قومك؟ فجاء إلى قريش فحدّثهم. فقال بعضهم: أنا أعرف ذلك المسجد. فقاموا إليه يسألونه عن علامات في بيت المقدس. وكان لا يذكر منها شيئًا إلا جاءه به جبريل، فجلاه له حتى عرف العلامات كلّها.", "takhrij": "أخرجه البخاري في التاريخ الكبير: 1/132، وأحمد: 1/451، والبيهقي في الدلائل: 2/380."}]},
+  8: {"id": 8, "title": "الباب الثامن: الأسرة النبوية وأمهات المؤمنين", "hadiths": [{"num": 1, "heading": "الفصل الأول: خديجة أم المؤمنين رضي الله عنها", "text": "من حديث عائشة رضي الله عنها قالت: ما غِرت على أحد من نساء النبيّ ﷺ ما غِرت على خديجة، وما رأيتها. ولكن كان النبيّ ﷺ يُكثر ذكرها، وربّما ذبح الشاة ثم يُقطِّعها أعضاءً ثم يبعثها في صدائق خديجة. فربّما قلت له: كأنه لم يكن في الدنيا امرأة إلا خديجة. فيقول: «إنها كانت وكانت، وكان لي منها ولد».", "takhrij": "أخرجه البخاري في المناقب: 3818، ومسلم في فضائل الصحابة: 2434، وأحمد: 6/150."}, {"num": 2, "text": "من حديث علي رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «خير نسائها -يعني الجنة- مريم ابنة عمران، وخير نسائها -يعني الدنيا- خديجة بنت خويلد».", "takhrij": "أخرجه البخاري في المناقب: 3815، ومسلم في فضائل الصحابة: 2430، والترمذي: 3877."}, {"num": 3, "text": "من حديث أبي هريرة رضي الله عنه قال: أتى جبريل النبيَّ ﷺ فقال: يا رسول الله هذه خديجة قد أتتك معها إناء فيه إدامٌ أو طعام أو شراب، فإذا هي أتتك فاقرأ عليها السلام من ربّها ومنّي وبشِّرها ببيت في الجنة من قصب لا صخب فيه ولا نصب.", "takhrij": "أخرجه البخاري في المناقب: 3820، ومسلم في فضائل الصحابة: 2432، وأحمد: 2/231."}, {"num": 4, "heading": "الفصل الثاني: عائشة أم المؤمنين رضي الله عنها", "text": "من حديث أبي موسى الأشعري رضي الله عنه قال: قال رسول الله ﷺ: «كمَل من الرجال كثير ولم يكمل من النساء إلا مريم ابنة عمران وآسية امرأة فرعون، وفضل عائشة على النساء كفضل الثريد على سائر الطعام».", "takhrij": "أخرجه البخاري في المناقب: 3769، ومسلم في فضائل الصحابة: 2431، وأحمد: 4/394."}, {"num": 5, "text": "من حديث عمرو بن العاص رضي الله عنه أنه سأل النبيّ ﷺ: أيّ الناس أحبّ إليك؟ قال: «عائشة». قلت: من الرجال؟ قال: «أبوها». قلت: ثم من؟ قال: «عمر بن الخطاب» فعدّ رجالًا.", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3662، والترمذي: 3885 وقال: حسن صحيح، وأحمد: 4/203."}, {"num": 6, "text": "من حديث عائشة رضي الله عنها قالت: قال رسول الله ﷺ: «يا عائشة، هذا جبريل يقرأ عليك السلام». قالت: وعليه السلام ورحمة الله وبركاته، تَرى ما لا نرى -تُريد رسول الله ﷺ-.", "takhrij": "أخرجه البخاري في بدء الخلق: 3217، ومسلم في فضائل الصحابة: 2447، وأحمد: 6/153."}, {"num": 7, "heading": "الفصل الثالث: فاطمة الزهراء رضي الله عنها", "text": "من حديث المسوَّر بن مخرمة رضي الله عنه قال: سمعت رسول الله ﷺ يقول وهو على المنبر: «إن بني هشام بن المغيرة استأذنوني أن يُنكحوا ابنتهم علي بن أبي طالب فلا آذن، ثم لا آذن، ثم لا آذن، إلا أن يريد ابن أبي طالب أن يُطلِّق ابنتي وينكح ابنتهم، فإنما هي بضعة مني يريبني ما أرابها ويؤذيني ما آذاها».", "takhrij": "أخرجه البخاري في النكاح: 5230، ومسلم في فضائل الصحابة: 2449، وأحمد: 4/326."}, {"num": 8, "text": "من حديث عائشة رضي الله عنها قالت: ما رأيت أحدًا أشبه سمتًا ودلًّا وهديًا برسول الله ﷺ في قيامها وقعودها من فاطمة بنت رسول الله ﷺ. قالت: وكان إذا رآها أقبلت رحَّب بها ثم قام إليها فأخذ بيدها فقبَّلها وأجلسها في مجلسه.", "takhrij": "أخرجه أبو داود في الأدب: 5217، والترمذي: 3872 وقال: حسن غريب، والحاكم: 3/154 وصحّحه."}, {"num": 9, "text": "من حديث عائشة رضي الله عنها قالت: دعا النبيّ ﷺ فاطمة في مرضه فسارَّها بشيء فبكت، ثم سارَّها فضحكت. فسألتها فقالت: سارَّني النبيّ ﷺ أنه يموت فبكيت، ثم سارَّني أنّي أوّل أهله يتبعه فضحكت.", "takhrij": "أخرجه البخاري في المناقب: 3623، ومسلم في فضائل الصحابة: 2450، وأحمد: 6/240."}, {"num": 10, "heading": "الفصل الرابع: الحسن والحسين رضي الله عنهما", "text": "من حديث أبي هريرة رضي الله عنه قال: خرج علينا رسول الله ﷺ ومعه الحسن والحسين هذا على عاتقه وهذا على عاتقه وهو يلثم هذا مرةً وهذا مرةً حتى انتهى إلينا، فقال له رجل: يا رسول الله إنك تُحبّهما. فقال: «مَن أحبَّهما فقد أحبَّني ومَن أبغضهما فقد أبغضني».", "takhrij": "أخرجه ابن ماجه في المقدمة: 143، وأحمد: 2/288، والحاكم: 3/166 وصحّحه."}, {"num": 11, "text": "من حديث أنس رضي الله عنه قال: لم يكن أحد أشبه بالنبيّ ﷺ من الحسن بن علي رضي الله عنهما.", "takhrij": "أخرجه البخاري في المناقب: 3752، والترمذي: 3779 وقال: حسن غريب، وأحمد: 3/278."}, {"num": 12, "text": "من حديث البراء رضي الله عنه قال: رأيت النبيّ ﷺ والحسن بن علي على عاتقه يقول: «اللهم إني أُحبّه فأحبَّه».", "takhrij": "أخرجه البخاري في المناقب: 3749، ومسلم في فضائل الصحابة: 2422، والترمذي: 3783."}, {"num": 13, "heading": "الفصل الخامس: علي بن أبي طالب رضي الله عنه", "text": "من حديث سعد بن أبي وقاص رضي الله عنه قال: قال رسول الله ﷺ لعلي رضي الله عنه: «أنت مني بمنزلة هارون من موسى إلا أنه لا نبيّ بعدي».", "takhrij": "أخرجه البخاري في المغازي: 4416، ومسلم في فضائل الصحابة: 2404، وأحمد: 1/170."}, {"num": 14, "text": "من حديث عمران بن حصين رضي الله عنه قال: بعث رسول الله ﷺ جيشًا واستعمل عليهم علي بن أبي طالب فمضى في السريّة فأصاب جاريةً، فأنكر ذلك أربعة من أصحاب النبي ﷺ وتعاقدوا أن يذكروا ذلك لرسول الله ﷺ... فقام فقال: «ما تريدون من علي؟ إن عليًّا منّي وأنا منه وهو وليُّ كل مؤمن بعدي».", "takhrij": "أخرجه الترمذي في المناقب: 3712 وقال: حسن غريب، وأحمد: 4/437، والحاكم: 3/111 وصحّحه."}, {"num": 15, "heading": "الفصل السادس: أبو بكر الصدّيق رضي الله عنه", "text": "من حديث أبي الدرداء رضي الله عنه قال: كنت جالسًا عند النبيّ ﷺ إذ أقبل أبو بكر آخذًا بطرف ثوبه حتى أبدى عن رُكبته، فقال النبيّ ﷺ: «أمّا صاحبكم فقد غامر». فسلّم وقال: يا رسول الله إنه كان بيني وبين ابن الخطاب شيء فأسرعت إليه ثم ندمت فسألته أن يغفر لي فأبى عليّ فجئت إليك. فقال النبيّ ﷺ: «يغفر الله لك يا أبا بكر» ثلاثًا.", "takhrij": "أخرجه أبو داود في الأدب: 4659، والحاكم: 3/61 وصحّحه. وقال ابن حجر: إسناده حسن."}, {"num": 16, "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «ما نفعني أحد قط ماله ما نفعني أبو بكر بماله». فبكى أبو بكر وقال: هل أنا ومالي إلا لك يا رسول الله؟", "takhrij": "أخرجه ابن ماجه في المقدمة: 94، وأحمد: 2/253، والترمذي: 3661 وقال: حسن غريب صحيح."}, {"num": 17, "heading": "الفصل السابع: عمر بن الخطاب رضي الله عنه", "text": "من حديث ابن عمر رضي الله عنهما قال: قال رسول الله ﷺ: «إن الله جعل الحقَّ على لسان عمر وقلبه».", "takhrij": "أخرجه الترمذي في المناقب: 3682 وقال: حسن صحيح، وأحمد: 2/401، وأبو داود: 2962."}, {"num": 18, "text": "من حديث أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «لقد كان فيمن كان قبلكم من بني إسرائيل رجال يُكلَّمون من غير أن يكونوا أنبياء، فإن يكن في أمّتي منهم أحد فعمر».", "takhrij": "أخرجه البخاري في المناقب: 3689، ومسلم في فضائل الصحابة: 2398، وأحمد: 2/339."}, {"num": 19, "heading": "الفصل الثامن: عثمان بن عفان رضي الله عنه", "text": "من حديث أنس رضي الله عنه قال: صعد النبيّ ﷺ أُحدًا ومعه أبو بكر وعمر وعثمان فرجف بهم الجبل. فقال النبيّ ﷺ: «اثبت أُحد فإنما عليك نبيٌّ وصدّيقٌ وشهيدان».", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3675، وأبو داود: 4651، والترمذي: 3696."}, {"num": 20, "text": "من حديث عبد الرحمن بن سَمُرة رضي الله عنه قال: جاء عثمان إلى النبيّ ﷺ بألف دينار في جيش العُسرة فنَثَرها في حجره، فجعل النبيّ ﷺ يُقلِّبها ويقول: «ما ضرَّ عثمانَ ما عمل بعد اليوم» مرّتين.", "takhrij": "أخرجه الترمذي في المناقب: 3701 وقال: حسن غريب، وأحمد: 5/63، والحاكم: 3/100 وصحّحه."}, {"num": 21, "heading": "الفصل التاسع: أم سلمة رضي الله عنها", "text": "من حديث أم سلمة رضي الله عنها قالت: أكثر ما كان يدعو به رسول الله ﷺ إذا صلّى: «اللهم مُقلِّب القلوب ثبّت قلبي على دينك». قالت: قلت: يا رسول الله ما أكثر ما تدعو بهذا. فقال: «يا أم سلمة إنه ليس آدميٌّ إلا وقلبه بين أصبعين من أصابع الله، فمن شاء أقام ومن شاء أزاغ».", "takhrij": "أخرجه الترمذي: 3522 وقال: حسن، وأحمد: 6/302، وابن ماجه: 3834."}, {"num": 22, "heading": "الفصل العاشر: حفصة رضي الله عنها", "text": "من حديث ابن عمر رضي الله عنهما أن عمر قال: تأيَّمت حفصة فلقيت أبا بكر فقلت: إن شئت أنكحتك حفصة بنت عمر. فصمت أبو بكر فلم يرجع إليّ شيئًا، فكنت عليه أوجد مني على عثمان. فلبثت ليالي ثم خطبها رسول الله ﷺ فأنكحتها إيّاه. فلقيني أبو بكر فقال: لعلّك وجدت عليّ حين عرضت عليّ حفصة؟ قلت: نعم. قال: إنه لم يمنعني أن أرجع إليك فيما عرضت إلا أني علمت أن رسول الله ﷺ قد ذكرها فلم أكن لأُفشي سرَّ رسول الله ﷺ.", "takhrij": "أخرجه البخاري في النكاح: 5122، وأحمد: 2/18."}, {"num": 23, "heading": "الفصل الحادي عشر: أزواجه ﷺ وعدله بينهن", "text": "من حديث عائشة رضي الله عنها قالت: كان رسول الله ﷺ يقسم بين نسائه فيعدل ثم يقول: «اللهم هذا قَسْمي فيما أملك فلا تُؤاخذني فيما تملك ولا أملك» يعني القلب.", "takhrij": "أخرجه أبو داود في النكاح: 2134، والترمذي: 1140 وقال: حسن، وابن ماجه: 1971، وأحمد: 6/144."}, {"num": 24, "text": "من حديث عائشة رضي الله عنها قالت: كان رسول الله ﷺ لا يُفضِّل بعضنا على بعض في القَسْم من مُكثه عندنا، وكان قلّ يومٌ إلا وهو يطوف علينا جميعًا فيدنو من كل امرأة من غير مسيس حتى يبلغ إلى التي هو يومها فيبيت عندها.", "takhrij": "أخرجه أبو داود في النكاح: 2135، وأحمد: 6/83، والحاكم: 2/187 وصحّحه."}, {"num": 25, "heading": "الفصل الثاني عشر: محبّته ﷺ لآل بيته", "text": "من حديث أبي سعيد الخدري رضي الله عنه قال: قال رسول الله ﷺ: «إني تارك فيكم الثقلين أحدهما أكبر من الآخر: كتاب الله حبلٌ ممدود من السماء إلى الأرض، وعِترتي أهل بيتي، وإنهما لن يتفرّقا حتى يردا عليّ الحوض».", "takhrij": "أخرجه الترمذي: 3788 وقال: حسن غريب، وأحمد: 3/14، 17، 26، والحاكم: 3/148 وصحّحه."}, {"num": 26, "text": "من حديث زيد بن أرقم رضي الله عنه قال: قام رسول الله ﷺ فينا خطيبًا بماء يُدعى خمًّا بين مكة والمدينة. فحمد الله وأثنى عليه ووعظ وذكَّر ثم قال: «أمّا بعد ألا أيّها الناس فإنما أنا بشر يوشك أن يأتي رسول ربّي فأُجيب، وأنا تارك فيكم ثقلين: أوّلهما كتاب الله فيه الهدى والنور».", "takhrij": "أخرجه مسلم في فضائل الصحابة: 2408، وأحمد: 4/366."}]},
+  9: {"id": 9, "title": "الباب التاسع: فضائل الصحابة الكرام وأعلام السيرة", "hadiths": [{"num": 1, "heading": "الفصل الأول: فضل الصحابة عمومًا", "text": "من حديث ابن مسعود رضي الله عنه قال: قال رسول الله ﷺ: «خير الناس قرني ثم الذين يلونهم ثم الذين يلونهم ثم يجيء قوم تسبق شهادة أحدهم يمينه ويمينه شهادته».", "takhrij": "أخرجه البخاري في الشهادات: 2652، ومسلم في فضائل الصحابة: 2533، وأحمد: 1/378."}, {"num": 2, "text": "من حديث أبي بُردة عن أبيه رضي الله عنه قال: صلّينا المغرب مع رسول الله ﷺ ثم قلنا: لو جلسنا حتى نُصلّي معه العشاء. قال: فجلسنا فخرج علينا فقال: «ما زلتم هنا؟» قلنا: يا رسول الله صلّينا معك المغرب ثم قلنا نجلس حتى نُصلّي معك العشاء. قال: «أحسنتم أو أصبتم». قال: ورفع رأسه إلى السماء وكان كثيرًا مما يرفع رأسه إلى السماء فقال: «النجوم أمنة للسماء، فإذا ذهبت النجوم أتى السماء ما توعد. وأنا أمنة لأصحابي، فإذا ذهبت أتى أصحابي ما يوعدون. وأصحابي أمنة لأمّتي، فإذا ذهب أصحابي أتى أمّتي ما يوعدون».", "takhrij": "أخرجه مسلم في فضائل الصحابة: 2531، وأحمد: 4/399، والبيهقي في الشعب: 1519."}, {"num": 3, "heading": "الفصل الثاني: أبو عبيدة عامر بن الجراح رضي الله عنه", "text": "من حديث أنس رضي الله عنه قال: قال رسول الله ﷺ: «لكل أمّة أمين وأمين هذه الأمّة أبو عبيدة بن الجراح».", "takhrij": "أخرجه البخاري في فضائل الصحابة: 3744، ومسلم في فضائل الصحابة: 2419، وأحمد: 3/296."}, {"num": 4, "heading": "الفصل الثالث: معاذ بن جبل رضي الله عنه", "text": "من حديث أنس رضي الله عنه قال: قال رسول الله ﷺ: «أعلم أمّتي بالحلال والحرام معاذ بن جبل».", "takhrij": "أخرجه أحمد: 3/184، والطبراني في الكبير: 20/84، والحاكم: 3/269 وصحّحه. وقال الهيثمي: رجاله ثقات."}, {"num": 5, "text": "من حديث معاذ بن جبل رضي الله عنه قال: أخذ بيدي رسول الله ﷺ فقال: «يا معاذ والله إني لأُحبّك». فقال: «أوصيك يا معاذ لا تدعنّ في دبر كل صلاة تقول: اللهم أعنّي على ذكرك وشكرك وحُسن عبادتك».", "takhrij": "أخرجه أبو داود في الصلاة: 1522، والنسائي: 3/53، وأحمد: 5/244. صحّحه ابن خزيمة وابن حبّان."}, {"num": 6, "heading": "الفصل الرابع: عبد الله بن مسعود رضي الله عنه", "text": "من حديث حذيفة رضي الله عنه قال: قال رسول الله ﷺ: «اقتدوا باللَّذَين من بعدي: أبي بكر وعمر».", "takhrij": "أخرجه الترمذي: 3662 وقال: حسن، وأحمد: 5/382، وابن ماجه: 97. وصحّحه الحاكم."}, {"num": 7, "text": "من حديث علقمة قال: قدمت الشام فصلّيت ركعتين ثم قلت: اللهم يسِّر لي جليسًا صالحًا. فأتيت قومًا فجلست إليهم فجاء شيخ فجلس إليّ فقلت: من هذا؟ قالوا: أبو الدرداء. فقلت: إني دعوت الله أن يُيسِّر لي جليسًا صالحًا فيسَّرك لي. فقال: ممّن أنت؟ قلت: من أهل الكوفة. قال: أوليس عندكم ابن أم عبد صاحب النعلين والوسادة والمِطهرة؟ وفيكم الذي أجاره الله من الشيطان -يعني عمّارًا-؟ وفيكم صاحب سرّ النبيّ ﷺ -يعني حذيفة-؟", "takhrij": "أخرجه البخاري في المناقب: 3742، ومسلم في فضائل الصحابة: 2461."}, {"num": 8, "heading": "الفصل الخامس: بلال رضي الله عنه", "text": "من حديث أبي هريرة رضي الله عنه أن رسول الله ﷺ قال لبلال عند صلاة الفجر: «يا بلال حدِّثني بأرجى عمل عملته في الإسلام، فإني سمعت دفَّ نعليك بين يديَّ في الجنة». قال: ما عملت عملًا أرجى عندي أني لم أتطهّر طهورًا في ساعة من ليل ولا نهار إلا صلّيت بذلك الطهور ما كُتب لي أن أُصلّي.", "takhrij": "أخرجه البخاري في التهجد: 1149، ومسلم في فضائل الصحابة: 2458، وأحمد: 2/382."}, {"num": 9, "heading": "الفصل السادس: أبو ذر الغفاري رضي الله عنه", "text": "من حديث عبد الله بن عمرو رضي الله عنهما قال: قال رسول الله ﷺ: «ما أظلَّت الخضراء ولا أقلَّت الغبراء من رجل أصدق لهجةً من أبي ذر».", "takhrij": "أخرجه الترمذي في المناقب: 3801 وقال: حسن صحيح، وأحمد: 2/163، وابن ماجه: 156."}, {"num": 10, "heading": "الفصل السابع: سلمان الفارسي رضي الله عنه", "text": "من حديث أبي هريرة رضي الله عنه في تفسير قوله تعالى: ﴿وإن تتولَّوا يستبدل قومًا غيركم﴾ قيل: من هم يا رسول الله؟ فضرب على فخذ سلمان الفارسي وقال: «هذا وقومه، والذي نفسي بيده لو كان الإيمان معلّقًا بالثُّريّا لتناوله رجال من فارس».", "takhrij": "أخرجه الترمذي: 3261 وقال: حسن صحيح غريب، والحاكم: 2/416 وصحّحه."}, {"num": 11, "heading": "الفصل الثامن: خالد بن الوليد رضي الله عنه", "text": "من حديث أنس رضي الله عنه أن رسول الله ﷺ نعى زيدًا وجعفرًا وابن رواحة للناس قبل أن يأتيه خبرهم فقال: «أخذ الراية زيد فأُصيب، ثم أخذ جعفر فأُصيب، ثم أخذ ابن رواحة فأُصيب» وعيناه تذرفان «حتى أخذ الراية سيفٌ من سيوف الله حتى فتح الله عليهم».", "takhrij": "أخرجه البخاري في المغازي: 4262، وأحمد: 3/113، والترمذي: 3763."}, {"num": 12, "text": "من حديث أبي هريرة رضي الله عنه قال: سمعت رسول الله ﷺ يقول: «نِعم عبد الله وأخو العشيرة خالد بن الوليد، سيفٌ من سيوف الله سلَّه الله على الكفّار والمنافقين».", "takhrij": "أخرجه الترمذي في المناقب: 3846 وقال: حسن غريب، وأحمد: 2/298، والحاكم: 3/298 وصحّحه."}, {"num": 13, "heading": "الفصل التاسع: عبد الله بن عباس رضي الله عنهما", "text": "من حديث ابن عباس رضي الله عنهما قال: ضمَّني رسول الله ﷺ وقال: «اللهم علِّمه الكتاب». وفي رواية: «اللهم فقِّهه في الدين وعلِّمه التأويل».", "takhrij": "أخرجه البخاري في العلم: 75، وأحمد: 1/214، والطبراني في الكبير: 10/262. وإسناده صحيح."}, {"num": 14, "heading": "الفصل العاشر: أسامة بن زيد رضي الله عنه", "text": "من حديث عبد الله بن عمر رضي الله عنهما قال: بعث النبيّ ﷺ بعثًا وأمَّر عليهم أسامة بن زيد، فطعن بعض الناس في إمارته. فقال النبيّ ﷺ: «إن تطعنوا في إمارته فقد كنتم تطعنون في إمارة أبيه من قبل. وايم الله إن كان لخليقًا للإمارة، وإن كان لمن أحبّ الناس إليّ، وإن هذا لمن أحبّ الناس إليّ بعده».", "takhrij": "أخرجه البخاري في المناقب: 3730، ومسلم في فضائل الصحابة: 2426، وأحمد: 2/20."}, {"num": 15, "heading": "الفصل الحادي عشر: ثابت بن قيس رضي الله عنه", "text": "من حديث أنس رضي الله عنه قال: لمّا نزلت ﴿يا أيّها الذين آمنوا لا ترفعوا أصواتكم فوق صوت النبيّ﴾ جلس ثابت بن قيس في بيته وقال: أنا من أهل النار. وفُقد فأخبر النبيَّ ﷺ خبره فقال النبيّ ﷺ: «بل هو من أهل الجنة».", "takhrij": "أخرجه البخاري في المناقب: 3613، ومسلم في الإيمان: 119، وأحمد: 3/137."}, {"num": 16, "heading": "الفصل الثاني عشر: سعد بن أبي وقاص رضي الله عنه", "text": "من حديث علي رضي الله عنه قال: ما سمعت النبيّ ﷺ يجمع أبويه لأحد إلا لسعد، فإني سمعته يقول يوم أُحد: «ارمِ سعد فداك أبي وأمّي».", "takhrij": "أخرجه البخاري في المناقب: 3725، ومسلم في فضائل الصحابة: 2411، والترمذي: 3754."}, {"num": 17, "heading": "الفصل الثالث عشر: عبد الله بن عمر رضي الله عنهما", "text": "من حديث ابن عمر رضي الله عنهما قال: كان الرجل في حياة النبيّ ﷺ إذا رأى رؤيا قصَّها على رسول الله ﷺ. وكنت غلامًا عزبًا شابًّا وكنت أنام في المسجد على عهد رسول الله ﷺ. فرأيت في النوم كأن ملَكين أخذاني فذهبا بي إلى النار... فرأيت فيها ناسًا قد عرفتهم. فجعلت أقول: أعوذ بالله من النار. فلقيني مَلَكٌ فقال: لن تُراع. فذكرت ذلك لحفصة، فذكرته حفصة للنبيّ ﷺ فقال: «نِعم الرجل عبد الله لو كان يُصلّي من الليل». فكان عبد الله بعد ذلك لا ينام إلا قليلًا.", "takhrij": "أخرجه البخاري في الجمعة: 1121، ومسلم في فضائل الصحابة: 2479، وأحمد: 2/8."}, {"num": 18, "heading": "الفصل الرابع عشر: أنس بن مالك رضي الله عنه", "text": "من حديث أنس رضي الله عنه قال: جاءت بي أمّي أم سليم إلى رسول الله ﷺ وقد أزَّرتني بنصف خمارها وردّتني ببعضه فقالت: يا رسول الله هذا أُنيس ابني أتيتك به يخدمك فادعُ الله له. فقال: «اللهم أكثر ماله وولده». قال أنس: فوالله إن مالي لكثير، وإن ولدي وولد ولدي ليتعادّون على نحو المائة اليوم.", "takhrij": "أخرجه البخاري في الدعوات: 6334، ومسلم في الفضائل: 2480، وأحمد: 3/190."}, {"num": 19, "heading": "الفصل الخامس عشر: أبو هريرة رضي الله عنه", "text": "من حديث أبي هريرة رضي الله عنه قال: قلت: يا رسول الله إني أسمع منك حديثًا كثيرًا أنساه. قال: «ابسط رداءك». فبسطته قال: فغرف بيده ثم قال: «ضمَّه». فضممته فما نسيت حديثًا بعده.", "takhrij": "أخرجه البخاري في العلم: 119، وأحمد: 2/240، والترمذي: 3835 وقال: حسن صحيح غريب."}, {"num": 20, "heading": "الفصل السادس عشر: أبو الدرداء رضي الله عنه", "text": "من حديث أبي الدرداء رضي الله عنه قال: قال رسول الله ﷺ: «ابحث عن المساكين فإنك تُرزق بهم وتُنصر». وكان أبو الدرداء يقول: وددت أني شجرة تُعضد ثم تُؤكل.", "takhrij": "أخرجه أبو داود في الجهاد: 2594، والترمذي: 1702 وقال: حسن صحيح، وأحمد: 5/198."}, {"num": 21, "heading": "الفصل السابع عشر: حذيفة بن اليمان رضي الله عنه", "text": "من حديث حذيفة رضي الله عنه قال: كان الناس يسألون رسول الله ﷺ عن الخير وكنت أسأله عن الشرّ مخافة أن يُدركني. فقلت: يا رسول الله إنّا كنّا في جاهلية وشرٍّ فجاءنا الله بهذا الخير، فهل بعد هذا الخير من شرٍّ؟ قال: «نعم». قلت: وهل بعد ذلك الشرِّ من خير؟ قال: «نعم وفيه دَخَن». قلت: وما دَخَنه؟ قال: «قوم يهدون بغير هديي تعرف منهم وتُنكر».", "takhrij": "أخرجه البخاري في الفتن: 7084، ومسلم في الإمارة: 1847، وأحمد: 5/386."}, {"num": 22, "heading": "خاتمة: الحثُّ على محبّة الصحابة", "text": "من حديث أبي سعيد الخدري رضي الله عنه قال: قال رسول الله ﷺ: «لا تسبُّوا أصحابي فلو أن أحدكم أنفق مثل أُحد ذهبًا ما بلغ مُدَّ أحدهم ولا نصيفه».", "takhrij": "أخرجه البخاري في المناقب: 3673، ومسلم في فضائل الصحابة: 2541، وأحمد: 3/11."}]},
+};
+
+const PAGE_SZ = 25;
+const BOOK_NAMES = {
+  1:"الباب الأول: أحداث ما قبل البعثة",
+  2:"الباب الثاني: البعثة النبوية",
+  3:"الباب الثالث: الهجرة إلى المدينة",
+  4:"الباب الرابع: المرحلة المدنية والغزوات",
+  5:"الباب الخامس: حجة الوداع وأخلاق النبي ﷺ",
+  6:"الباب السادس: مرض الرسول ﷺ ووفاته",
+  7:"الباب السابع: معجزات النبي ﷺ",
+  8:"الباب الثامن: الأسرة النبوية وأمهات المؤمنين",
+  9:"الباب التاسع: فضائل الصحابة الكرام"
+};
+const BOOK_COUNTS = {1:27,2:24,3:22,4:27,5:27,6:27,7:21,8:26,9:22};
+const TOTAL = 9;
+
+let bookMeta=[], currentIdx=0, displayedHadiths=[], filteredHadiths=[];
+let currentPage=1, loading=false, searchTimer, pageHadiths=[];
+let currentTab='books', favViewActive=false;
+
+// ── FONT SIZE ──
+let fontSize = 16;
+function changeFont(d){
+  fontSize = Math.min(22, Math.max(13, fontSize+d));
+  document.documentElement.style.setProperty('--font-size', fontSize+'px');
+  document.getElementById('fcVal').textContent = fontSize;
+  try{localStorage.setItem('sira-font', fontSize);}catch(e){}
+}
+(function initFont(){
+  try{const f=parseInt(localStorage.getItem('sira-font'));if(f&&f>=13&&f<=22){fontSize=f;document.documentElement.style.setProperty('--font-size',f+'px');}}catch(e){}
+  document.getElementById('fcVal').textContent=fontSize;
+})();
+
+// ── THEME ──
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("sira-theme",t);}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");}
+(function(){let t="light";try{t=localStorage.getItem("sira-theme")||(window.matchMedia('(prefers-color-scheme: dark)').matches?"dark":"light");}catch(e){}applyTheme(t);})();
+
+// ── FAVOURITES ──
+let favourites = {};
+function loadFavs(){try{favourites=JSON.parse(localStorage.getItem('sira-favs')||'{}');}catch(e){favourites={};}}
+function saveFavs(){try{localStorage.setItem('sira-favs',JSON.stringify(favourites));}catch(e){}}
+function favKey(bookId,num){return bookId+':'+num;}
+function isFav(bookId,num){return !!favourites[favKey(bookId,num)];}
+function toggleFav(e,i){
+  e.stopPropagation();
+  const h=pageHadiths[i]; if(!h) return;
+  const bookId=bookMeta[currentIdx].id;
+  const k=favKey(bookId,h.num);
+  if(favourites[k]) {delete favourites[k]; toast("أُزيل من المفضّلة");}
+  else {favourites[k]={bookId,bookName:BOOK_NAMES[bookId],num:h.num,text:h.text,takhrij:h.takhrij}; toast("أُضيف إلى المفضّلة ⭐");}
+  saveFavs();
+  // تحديث أيقونة البطاقة
+  const btn=document.getElementById('favbtn'+i);
+  if(btn){btn.classList.toggle('fav-active',!!favourites[k]);btn.innerHTML=favSvg(!!favourites[k])+'مفضّلة';}
+  const card=document.getElementById('hc'+i);
+  if(card) card.classList.toggle('fav-card',!!favourites[k]);
+  updateFavCount();
+  if(currentTab==='favs') renderSidebar();
+}
+function favSvg(active){return `<svg viewBox="0 0 24 24" fill="${active?'var(--gold)':'none'}" stroke="currentColor" stroke-width="2" width="11" height="11"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;}
+function updateFavCount(){
+  const c=Object.keys(favourites).length;
+  document.getElementById('favCount').textContent=c;
+  document.getElementById('showAllFavBtn').style.display=c>0?'':'none';
+}
+
+// ── SIDEBAR TABS ──
+function switchTab(tab){
+  currentTab=tab;
+  document.getElementById('tabBooks').classList.toggle('active',tab==='books');
+  document.getElementById('tabFavs').classList.toggle('active',tab==='favs');
+  document.getElementById('sbSearchInp').style.display=tab==='books'?'':'none';
+  renderSidebar();
+}
+function renderSidebar(){
+  if(currentTab==='favs'){renderFavsSidebar();return;}
+  const q=document.getElementById('sbSearchInp').value;
+  const list=q?bookMeta.filter(b=>b.name.includes(q)):bookMeta;
+  document.getElementById("sbList").innerHTML=list.map(b=>`
+    <div class="book-row ${b.id===bookMeta[currentIdx].id?'active':''}" onclick="loadBookById(${b.id});closeSidebar()">
+      <span class="bname">${b.name}</span>
+      <span class="bcount">${b.count}</span>
+    </div>`).join("");
+}
+function renderFavsSidebar(){
+  const keys=Object.keys(favourites);
+  if(!keys.length){
+    document.getElementById('sbList').innerHTML=`<div class="fav-empty"><div class="fav-empty-icon">⭐</div>لا توجد أحاديث مفضّلة بعد.<br>اضغط النجمة في أي حديث لحفظه هنا.</div>`;
+    return;
+  }
+  document.getElementById('sbList').innerHTML=keys.map(k=>{
+    const f=favourites[k];
+    return `<div class="book-row" onclick="jumpToFav('${k}');closeSidebar()" style="flex-direction:column;align-items:flex-start;gap:3px">
+      <span class="bname" style="font-size:11px;color:var(--gold)">${f.bookName}</span>
+      <span class="bname" style="font-size:11.5px;line-height:1.5">${f.text.substring(0,60)}...</span>
+    </div>`;
+  }).join('');
+}
+async function jumpToFav(k){
+  const f=favourites[k];
+  if(!f) return;
+  const idx=bookMeta.findIndex(b=>b.id===f.bookId);
+  if(idx<0) return;
+  await loadBook(idx);
+  // ابحث عن البطاقة في الصفحة الحالية
+  const pi=pageHadiths.findIndex(h=>h&&h.num===f.num);
+  if(pi>=0){setTimeout(()=>{document.getElementById('hc'+pi)?.scrollIntoView({behavior:'smooth',block:'center'});},300);}
+}
+function showAllFavs(){switchTab('favs');}
+
+function filterBooks(q){renderSidebar();}
+
+// ── SIDEBAR TOGGLE ──
+function toggleSidebar(){
+  const sb=document.getElementById("sidebar"),ov=document.getElementById("overlay"),hb=document.getElementById("hamburger");
+  const open=sb.classList.toggle("open");
+  ov.classList.toggle("show",open);hb.classList.toggle("open",open);
+}
+function closeSidebar(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("hamburger").classList.remove("open");
+}
+
+// ── INIT ──
+function init(){
+  loadFavs();
+  bookMeta=Array.from({length:TOTAL},(_,i)=>({id:i+1,name:BOOK_NAMES[i+1],count:BOOK_COUNTS[i+1],hadiths:null}));
+  renderSidebar();updateFavCount();
+  loadBook(0);
+}
+
+// ── LOAD BOOK ──
+async function loadBook(idx){
+  if(loading) return;
+  if(idx<0||idx>=TOTAL) return;
+  favViewActive=false;
+  currentIdx=idx;currentPage=1;
+  document.getElementById("searchInput").value="";
+  renderSidebar();
+  const book=bookMeta[idx];
+  document.getElementById("mainHead").style.display="flex";
+  document.getElementById("bookTitle").textContent=book.name;
+  document.getElementById("bookBadge").textContent="الباب "+book.id;
+  // تحميل البيانات من المتغير المضمّن مباشرة
+  if(!book.hadiths){
+    const d=BOOKS_DATA[book.id];
+    if(d){book.hadiths=d.hadiths||[];book.count=book.hadiths.length;}
+    else{
+      setContent(`<div class="error-box">📖 هذا الباب غير متاح.<br><small>${book.name}</small></div>`);
+      document.getElementById("bookInfo").textContent="غير متاح";
+      return;
+    }
+  }
+  document.getElementById("bookInfo").textContent=`يحتوي على ${book.hadiths.length} حديثاً`;
+  renderSidebar();
+  displayedHadiths=book.hadiths;filteredHadiths=displayedHadiths;
+  renderPage();updateReadProgress();
+}
+function loadBookById(id){const idx=bookMeta.findIndex(b=>b.id===id);if(idx!==-1)loadBook(idx);}
+function navBook(d){loadBook(currentIdx+d);}
+
+// ── RENDER PAGE ──
+function renderPage(){
+  pageHadiths=[];
+  const total=Math.ceil(filteredHadiths.length/PAGE_SZ);
+  const slice=filteredHadiths.slice((currentPage-1)*PAGE_SZ,currentPage*PAGE_SZ);
+  if(!filteredHadiths.length){setContent(`<div class="empty-box"><div class="empty-icon">🔍</div><p>لا توجد نتائج مطابقة</p></div>`);return;}
+  setContent(slice.map((h,i)=>buildCard(h,i)).join("")+(total>1?buildPager(currentPage,total):""));
+  document.getElementById("scrollArea").scrollTop=0;
+}
+
+function buildCard(h,i){
+  const num=h.num||"—", text=h.text||"", takhrij=h.takhrij||"";
+  const delay=Math.min(i*0.035,0.4).toFixed(2);
+  const bookId=bookMeta[currentIdx]?.id||1;
+  pageHadiths[i]={num,text,takhrij,bookId};
+  const fav=isFav(bookId,num);
+  let out="";
+  if(h.heading) out+=`<div class="shead" style="animation-delay:${delay}s">${h.heading}</div>`;
+  const grade=gradeOf(takhrij);
+  const gradeClass=grade==='صحيح'?'grade-sahih':grade==='حسن'?'grade-hasan':'';
+  out+=`
+  <div class="hcard${fav?' fav-card':''}" id="hc${i}" style="animation-delay:${delay}s" onclick="toggleCard(${i})">
+    <div class="htop">
+      <div class="hnum">${num}</div>
+      <div class="hbody"><div class="htext">${text}</div></div>
+    </div>
+    <div class="hfooter">
+      <div class="tags"><span class="tag">صحيح السيرة النبوية</span><span class="tag">حديث ${num}</span></div>
+      <div class="acts">
+        <button class="abtn${fav?' fav-active':''}" id="favbtn${i}" onclick="toggleFav(event,${i})">${favSvg(fav)}مفضّلة</button>
+        <button class="abtn" onclick="copyH(event,${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>نسخ</button>
+        <button class="abtn" onclick="shareH(event,${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>مشاركة</button>
+      </div>
+    </div>
+    <div class="hdetails">
+      ${takhrij?`<div class="dlabel">التخريج والتعليق</div><div class="dcontent">${takhrij}</div>`:""}
+      <div class="dlabel">رقم الحديث</div><div class="dcontent">${num}</div>
+      <span class="grade-pill ${gradeClass}">${grade}</span>
+    </div>
+  </div>`;
+  return out;
+}
+
+function gradeOf(t){if(/ضعيف/.test(t))return"ضعيف";if(/حسن/.test(t))return"حسن";return"صحيح";}
+
+function buildPager(cur,total){
+  const pages=new Set([1,total,cur,cur-1,cur+1].filter(p=>p>=1&&p<=total));
+  const sorted=[...pages].sort((a,b)=>a-b);
+  let h=`<div class="pager"><button class="pbtn" onclick="goPage(${cur-1})" ${cur===1?"disabled":""}>‹ السابق</button>`;
+  let prev=0;
+  for(const p of sorted){if(prev&&p-prev>1)h+=`<span class="pdots">…</span>`;h+=`<button class="pbtn ${p===cur?"cur":""}" onclick="goPage(${p})">${p}</button>`;prev=p;}
+  return h+`<button class="pbtn" onclick="goPage(${cur+1})" ${cur===total?"disabled":""}>التالي ›</button></div>`;
+}
+function goPage(p){const t=Math.ceil(filteredHadiths.length/PAGE_SZ);if(p<1||p>t)return;currentPage=p;renderPage();}
+function toggleCard(i){document.getElementById("hc"+i)?.classList.toggle("open");}
+
+// ── LOCAL SEARCH ──
+function onSearch(q){
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{
+    if(!q.trim()){filteredHadiths=displayedHadiths;currentPage=1;renderPage();return;}
+    filteredHadiths=displayedHadiths.filter(h=>(h.text||"").includes(q)||(h.heading||"").includes(q)||(h.takhrij||"").includes(q));
+    currentPage=1;renderPage();
+  },280);
+}
+
+// ── GLOBAL SEARCH ──
+let gsTimer, allLoaded=false, allHadiths=[];
+function openGlobalSearch(){
+  document.getElementById('gsOverlay').style.display='flex';
+  setTimeout(()=>document.getElementById('gsInp').focus(),100);
+  preloadAllBooks();
+}
+function closeGS(e){if(!e||e.target===document.getElementById('gsOverlay'))document.getElementById('gsOverlay').style.display='none';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGS();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openGlobalSearch();}});
+
+async function preloadAllBooks(){
+  if(allLoaded) return;
+  bookMeta.forEach(b=>{
+    if(!b.hadiths){
+      const d=BOOKS_DATA[b.id];
+      if(d){b.hadiths=d.hadiths||[];b.count=b.hadiths.length;}
+    }
+  });
+  allLoaded=true;
+  allHadiths=[];
+  bookMeta.forEach(b=>{if(b.hadiths)b.hadiths.forEach(h=>allHadiths.push({...h,bookId:b.id,bookName:b.name}));});
+}
+
+function globalSearch(q){
+  clearTimeout(gsTimer);
+  gsTimer=setTimeout(()=>doGlobalSearch(q),280);
+}
+function doGlobalSearch(q){
+  const body=document.getElementById('gsBody');
+  if(!q.trim()){body.innerHTML='<div class="gs-status">اكتب للبحث في 223 حديثاً عبر كل الأبواب</div>';return;}
+  if(!allLoaded){body.innerHTML='<div class="gs-status"><div class="spinner" style="width:24px;height:24px;margin:10px auto"></div>جارٍ تحميل الأبواب...</div>';preloadAllBooks().then(()=>doGlobalSearch(q));return;}
+  const res=allHadiths.filter(h=>(h.text||"").includes(q)||(h.heading||"").includes(q)||(h.takhrij||"").includes(q));
+  if(!res.length){body.innerHTML='<div class="gs-status">لا توجد نتائج لـ «'+q+'»</div>';return;}
+  const hl=t=>t?t.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),`<mark>${q}</mark>`):'';
+  body.innerHTML=`<div class="gs-status">وُجد <b>${res.length}</b> نتيجة</div>`+
+    res.slice(0,60).map(h=>`
+    <div class="gs-result" onclick="goToResult(${h.bookId},${h.num})">
+      <div class="gs-result-book">${h.bookName}</div>
+      <div class="gs-result-text">${hl(h.text)}</div>
+      <div class="gs-result-num">حديث رقم ${h.num}</div>
+    </div>`).join('')+
+    (res.length>60?`<div class="gs-status">عرض أول 60 نتيجة من ${res.length}</div>`:'');
+}
+async function goToResult(bookId,num){
+  document.getElementById('gsOverlay').style.display='none';
+  const idx=bookMeta.findIndex(b=>b.id===bookId);
+  if(idx<0) return;
+  await loadBook(idx);
+  setTimeout(()=>{
+    const pi=pageHadiths.findIndex(h=>h&&h.num===num);
+    if(pi>=0){
+      const el=document.getElementById('hc'+pi);
+      if(el){el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'center'});}
+    }
+  },400);
+}
+
+// ── PRINT ──
+function printBook(){
+  // افتح كل البطاقات قبل الطباعة
+  document.querySelectorAll('.hcard:not(.open)').forEach(c=>c.classList.add('open','_print_opened'));
+  window.print();
+  setTimeout(()=>document.querySelectorAll('._print_opened').forEach(c=>{c.classList.remove('open','_print_opened');}),1000);
+}
+
+// ── ACTIONS ──
+function copyH(e,i){
+  e.stopPropagation();
+  const h=pageHadiths[i];if(!h)return;
+  doCopy(h.text,"تم نسخ الحديث ✓");
+}
+function shareH(e,i){
+  e.stopPropagation();
+  const h=pageHadiths[i];if(!h)return;
+  const txt=h.text+"\n\n📖 صحيح السيرة النبوية — حديث رقم "+h.num;
+  if(navigator.share){navigator.share({title:"حديث من صحيح السيرة النبوية",text:txt}).catch(()=>doCopy(txt,"تم نسخ الحديث ✓"));}
+  else doCopy(txt,"تم نسخ الحديث — الصقه في واتساب ✓");
+}
+function doCopy(txt,msg){
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(()=>toast(msg)).catch(()=>fallbackCopy(txt,msg));}
+  else fallbackCopy(txt,msg);
+}
+function fallbackCopy(txt,msg="تم النسخ ✓"){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;top:-9999px;opacity:0";
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand("copy");toast(msg);}catch(e){toast("تعذّر النسخ");}
+  document.body.removeChild(ta);
+}
+
+// ── HELPERS ──
+function setContent(h){document.getElementById("scrollArea").innerHTML=h;}
+function setProgress(p){document.getElementById("progressBar").style.width=p+"%";}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400);}
+function updateReadProgress(){
+  const pct=Math.round(((currentIdx+1)/TOTAL)*100);
+  document.getElementById("rpFill").style.width=pct+"%";
+  document.getElementById("rpText").textContent="الباب "+(currentIdx+1)+" من "+TOTAL;
+}
+function scrollToTop(){document.getElementById("scrollArea").scrollTop=0;}
+document.addEventListener("DOMContentLoaded",()=>{
+  const sa=document.getElementById("scrollArea");
+  if(sa)sa.addEventListener("scroll",()=>{document.getElementById("scrollTop")?.classList.toggle("show",sa.scrollTop>200);});
+});
+
+init();
+</script>
+</body>
+</html>
